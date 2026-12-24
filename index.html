@@ -66,13 +66,13 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 <header class="sidebar">
 <a class="brand" href="#map"><span class="mark" aria-hidden="true">&gt;_</span><span>홈랩 필드 가이드<small>SYNOLOGY NAS × CX</small></span></a>
 <p class="index">CHAPTERS</p>
-<nav aria-label="챕터"><a href="#map"><span>01</span>시작하기</a><a href="#nas"><span>02</span>NAS와 DSM</a><a href="#codex"><span>03</span>Codex·cx·작업 규칙</a><a href="#git-python"><span>04</span>터미널·Git·Python</a><a href="#docker"><span>05</span>Docker·Compose</a><a href="#mobile"><span>06</span>모바일·Tailscale·SSH</a><a href="#web"><span>07</span>웹 프런트·백엔드</a><a href="#unity"><span>08</span>Unity 개발</a><a href="#check"><span>09</span>최종 체크·오류 질문</a></nav>
+<nav aria-label="챕터"><a href="#map"><span>01</span>시작하기</a><a href="#nas"><span>02</span>NAS와 DSM</a><a href="#codex"><span>03</span>Codex·cx·작업 규칙</a><a href="#permissions"><span>04</span>권한 요청 줄이기</a><a href="#git-python"><span>05</span>터미널·Git·Python</a><a href="#docker"><span>06</span>Docker·Compose</a><a href="#mobile"><span>07</span>모바일·Tailscale·SSH</a><a href="#web"><span>08</span>웹 프런트·백엔드</a><a href="#unity"><span>09</span>Unity 개발</a><a href="#check"><span>10</span>최종 체크·오류 질문</a></nav>
 </header>
 <main>
 <div class="top"><span id="progress">DS920+ → DS925neo+</span><button type="button" id="share" hidden>챕터 링크 복사</button></div>
 <div id="status" role="status"></div>
 <article id="map" aria-labelledby="title-map">
-  <div class="eyebrow">01 / 09 · 시작하기</div>
+  <div class="eyebrow">01 / 10 · 시작하기</div>
   <h1 id="title-map" tabindex="-1">처음 쓰는 NAS를 개발실로</h1>
   <p class="lead">친구는 DS920+에서 Codex의 도움을 받아 자기만의 cx 작업 환경과 프로젝트 규칙을 만들었습니다. 이 가이드로 DS925neo+에서 그 작업 방식을 하나씩 만들어 봅시다.</p>
   <div class="cards concepts" style="--columns:3"><div><h2>내 PC</h2><p>ChatGPT에게 먼저 물어보고 DSM 관리 화면 열기</p></div><div><h2>NAS</h2><p>파일과 프로젝트를 보관하고 필요할 때 개발 도구 실행</p></div><div><h2>나중에 휴대폰</h2><p>밖에서 NAS에 접속해 같은 작업 이어가기</p></div></div>
@@ -91,7 +91,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="pager"><a class="next" href="#nas">NAS와 DSM →</a></div>
 </article>
 <article id="nas" aria-labelledby="title-nas">
-  <div class="eyebrow">02 / 09 · NAS와 DSM</div>
+  <div class="eyebrow">02 / 10 · NAS와 DSM</div>
   <h1 id="title-nas" tabindex="-1">내 파일이 어디에 있는지부터</h1>
   <p class="lead">NAS는 집 네트워크에 연결해 두는 파일 보관용 컴퓨터입니다. DSM은 그 컴퓨터를 브라우저에서 관리하는 Synology의 운영체제이자 화면입니다.</p>
   <div class="cards concepts" style="--columns:3"><div><h2>디스크</h2><p>파일을 담는 물리 장치</p></div><div><h2>스토리지 풀·볼륨</h2><p>디스크를 묶고 파일을 저장할 공간 만들기</p></div><div><h2>공유 폴더</h2><p>프로젝트나 백업에 이름과 접근 권한 주기</p></div></div>
@@ -110,7 +110,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="pager"><a href="#map">← 시작하기</a><a class="next" href="#codex">Codex·cx·작업 규칙 →</a></div>
 </article>
 <article id="codex" aria-labelledby="title-codex">
-  <div class="eyebrow">03 / 09 · Codex·cx·작업 규칙</div>
+  <div class="eyebrow">03 / 10 · Codex·cx·작업 규칙</div>
   <h1 id="title-codex" tabindex="-1">먼저 Codex, 반복이 보이면 cx</h1>
   <p class="lead">Codex는 프로젝트에서 일하는 AI 도구입니다. 이 가이드에서 cx는 친구가 Codex와 함께 만든 개인 작업 환경과 그 환경에서 쓰는 작업용 명령을 가리킵니다.</p>
   <div class="cards concepts" style="--columns:3"><div><h2>Codex</h2><p>폴더 안의 코드를 읽고 수정하고 테스트</p></div><div><h2>cx</h2><p>프로젝트 열기처럼 반복되는 작업을 내 방식으로 묶기</p></div><div><h2>AGENTS.md</h2><p>프로젝트에서 Codex와 사람이 따라야 할 규칙 기록</p></div></div>
@@ -120,7 +120,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 <h2>규칙은 경험이 쌓일 때 추가</h2><p><code>AGENTS.md</code>는 프로젝트에 두는 작업 안내입니다. 예를 들어 “한국어로 설명한다”, “기존 변경을 보존한다”, “수정 후 확인 방법을 적는다”, “푸시나 공개는 요청받았을 때만 한다”로 시작하세요. 친구의 규칙에서 내 작업에 필요한 부분을 고르고, 매번 생기는 설명을 조금씩 옮겨 적으면 됩니다.</p>
 <details><summary>기존 DS920+ 사용자에게 받을 환경 요약</summary>
 <p>친구가 본인의 기존 작업 폴더에서 Codex에 이렇게 요청할 수 있습니다.</p>
-<blockquote>현재 cx 환경을 친구가 자기 NAS에서 재현할 수 있게 요약해 줘. 읽기 전용으로 cx가 실행되는 위치, 확인 가능한 설치 출처와 버전, 자주 쓰는 명령, 개발 이미지와 필요한 마운트, 프로젝트 규칙을 조사해 줘. 비밀 파일은 열지 말고, 계정명·주소·토큰·개인 키가 없는 공유용 예시로 정리해 줘. 확인한 항목과 직접 재현해 봐야 할 항목을 구분해 줘.</blockquote>
+<blockquote>현재 cx 환경을 친구가 자기 NAS에서 재현할 수 있게 요약해 줘. 읽기 전용으로 cx가 실행되는 위치, 확인 가능한 설치 출처와 버전, 자주 쓰는 명령, 개발 이미지와 필요한 마운트, 프로젝트 규칙, 실행 중인 승인 방식과 자주 허용되는 작업 경계를 조사해 줘. 비밀 파일은 열지 말고, 계정명·주소·토큰·개인 키가 없는 공유용 예시로 정리해 줘. 확인한 항목과 직접 재현해 봐야 할 항목을 구분해 줘.</blockquote>
 </details>
 <p class="sources"><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">AGENTS.md 공식 안내</a><a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">ChatGPT Pro 요금제</a></p>
 
@@ -131,10 +131,43 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
     <p class="prompt-status" role="status"></p>
   </section>
   <aside class="done"><b>여기까지 됐으면 다음으로</b><p>README 변경을 직접 확인했고, Codex에 알려줄 규칙을 AGENTS.md에 적었어요.</p></aside>
-  <div class="pager"><a href="#nas">← NAS와 DSM</a><a class="next" href="#git-python">터미널·Git·Python →</a></div>
+  <div class="pager"><a href="#nas">← NAS와 DSM</a><a class="next" href="#permissions">권한 요청 줄이기 →</a></div>
+</article>
+<article id="permissions" aria-labelledby="title-permissions">
+  <div class="eyebrow">04 / 10 · 권한 요청 줄이기</div>
+  <h1 id="title-permissions" tabindex="-1">평소 작업은 끊기지 않게</h1>
+  <p class="lead">친구의 cx 환경에서는 이제 승인 요청을 거의 보지 않습니다. 새 NAS에서도 같은 사용감을 목표로, 자주 하는 일과 가끔만 하는 관리 작업을 나눠 설정해 보세요.</p>
+  <div class="cards concepts" style="--columns:3">
+    <div><h2>파일 권한</h2><p>DSM 계정과 컨테이너 사용자에게 폴더를 읽고 쓸 권한이 있는지</p></div>
+    <div><h2>Codex 실행 범위</h2><p>Codex가 어디에 쓰고 어떤 명령을 실행할 수 있는지</p></div>
+    <div><h2>승인과 로그인</h2><p>범위 밖 동작을 누가 승인하는지, GitHub 같은 서비스에 어느 계정으로 연결하는지</p></div>
+  </div>
+  <div class="prose">
+    <h2>같은 질문이 반복되면 원인부터 확인</h2>
+    <p><b>Codex 승인 창</b>은 도구가 허용된 실행 범위를 벗어나려 할 때 나타날 수 있습니다. <b>Permission denied</b>는 NAS 공유 폴더 권한이나 컨테이너의 사용자 ID 문제일 수 있습니다. <b>GitHub 로그인 요청</b>은 서비스 인증 문제입니다. AI에게 실행 위치와 가린 오류 문구를 알려주면 어느 쪽에서 고쳐야 하는지 좁힐 수 있습니다.</p>
+    <h2>평소 하는 일을 프로젝트 안에 모으기</h2>
+    <ol>
+      <li><b>프로젝트 폴더에서 시작합니다.</b> 같은 프로젝트를 열 때 cx가 올바른 작업 폴더와 개발 컨테이너로 들어가는지 확인합니다. 읽기, 수정, 로컬 테스트를 같은 위치에서 재현해 봅니다.</li>
+      <li><b>도구와 쓰기 경로를 정리합니다.</b> 매번 설치하는 Git·Python·Node 같은 의존성은 개발 이미지나 준비 과정으로 옮깁니다. 결과물이나 임시 파일이 불필요하게 프로젝트 밖에 쓰이는지 확인합니다. 마운트에 쓸 수 없다면 DSM 공유 폴더 권한과 컨테이너의 UID/GID부터 확인합니다.</li>
+      <li><b>기본 정책을 확인합니다.</b> Codex CLI의 <code>/permissions</code>에서 현재 설정을 확인합니다. <code>workspace-write</code>와 <code>on-request</code> 조합은 허용 범위 안의 작업을 진행하고, 범위 밖이 필요할 때 요청하는 출발점입니다. 조직이나 실행 환경이 관리하는 정책이 있다면 그 설정을 따릅니다.</li>
+      <li><b>남은 반복만 좁게 다룹니다.</b> 범위 밖 쓰기가 꼭 필요하다면 필요한 폴더 하나를 추가할 수 있는지 확인하세요. 같은 명령 하나가 계속 승인 대상이라면 공식 실행 규칙에서 해당 명령과 인수에 한정할 수 있는지 살펴보세요. 포괄적인 셸, <code>sudo</code>, 삭제, Docker 관리에 일괄 허용을 주면 권한 범위가 크게 넓어집니다.</li>
+    </ol>
+    <p>지원 환경이라면 <b>자동 검토(Approve for me)</b>는 일부 승인 요청을 대신 심사합니다. 작업 범위와 관리 정책은 여전히 적용됩니다. 격리 자체가 실패했다는 오류가 보이면 실행 환경의 격리 지원부터 확인합니다. 파일·명령 권한을 줄 때와는 다른 문제입니다.</p>
+    <p><b>기존 환경에서 확인한 예.</b> 가이드를 작업한 NAS의 Codex 사용자 설정에는 <code>workspace-write</code>와 <code>on-request</code>가 있었습니다. 실행할 때 적용되는 정책은 세션이나 실행 옵션에 따라 달라질 수 있으므로, 친구가 평소 <code>cx</code>를 여는 터미널에서 실제 적용 범위를 함께 확인하세요.</p>
+    <h2>AGENTS.md에는 작업 방법을 적기</h2>
+    <p>예를 들어 “읽기·편집·로컬 테스트는 프로젝트 안에서 진행하고, 삭제·푸시·공개·DSM 설정 변경 전에 확인한다. 승인 요청이 반복되면 같은 명령을 다시 시도하기 전에 원인을 조사한다.”라고 적을 수 있습니다. 이 지침은 작업 방식을 알려줍니다. 실행 권한은 Codex 설정과 DSM·컨테이너에서 정합니다.</p>
+    <p class="sources"><a href="https://learn.chatgpt.com/docs/agent-approvals-security">Codex 승인과 자동 검토</a><a href="https://learn.chatgpt.com/docs/sandboxing">Codex 작업 범위와 실행 규칙</a></p>
+  </div>
+  <section class="prompt" aria-labelledby="ask-permissions">
+    <div class="prompt-head"><h2 id="ask-permissions">AI에게 이렇게 요청하세요</h2><button class="prompt-copy" type="button" hidden>요청 복사</button></div>
+    <pre class="prompt-text" tabindex="0">친구처럼 cx에서 평소 편집과 테스트를 할 때 승인 요청이 거의 없는 환경을 만들고 싶어. 우선 설정을 바꾸지 말고, 내가 PC·NAS SSH·컨테이너 중 어디서 Codex를 실행하는지, 프로젝트 경로, 현재 승인 정책과 쓰기 범위, 자주 멈추는 동작을 확인해 줘. 예시는 [명령 또는 동작]과 [민감한 내용을 가린 메시지]야. Codex 승인, DSM/컨테이너 파일 권한, 외부 서비스 로그인, 격리 오류 중 무엇인지 구분해 줘. 친구가 기존 cx의 구성 요약을 주면 명령 실행 위치·마운트·승인 방식도 대조해 줘. 먼저 프로젝트 경로와 실행 절차를 정리하고, 꼭 필요한 변경만 이유와 되돌리는 방법을 설명해 줘. 연습 폴더에서 읽기·수정·로컬 테스트를 반복해 막힘이 줄었는지 확인해 줘. 삭제·푸시·공개·DSM 설정 변경은 실행 전에 나에게 확인해 줘.</pre>
+    <p class="prompt-status" role="status"></p>
+  </section>
+  <aside class="done"><b>여기까지 됐으면 다음으로</b><p>연습 프로젝트를 다시 열어 파일을 읽고 수정하고 테스트하는 동안 반복 승인이 없어요. 멈추는 작업이 있다면 어느 설정 때문인지 설명할 수 있어요.</p></aside>
+  <div class="pager"><a href="#codex">← Codex·cx·작업 규칙</a><a class="next" href="#git-python">터미널·Git·Python →</a></div>
 </article>
 <article id="git-python" aria-labelledby="title-git-python">
-  <div class="eyebrow">04 / 09 · 터미널·Git·Python</div>
+  <div class="eyebrow">05 / 10 · 터미널·Git·Python</div>
   <h1 id="title-git-python" tabindex="-1">명령 한 줄과 변경 기록 익히기</h1>
   <p class="lead">터미널에서 어디에 있는지 확인하고, Git으로 AI가 바꾼 내용을 읽는 습관부터 시작하세요.</p>
   <div class="cards concepts" style="--columns:3"><div><h2>터미널·Bash</h2><p>명령을 입력하는 화면과 명령을 해석하는 프로그램</p></div><div><h2>Git·GitHub</h2><p>변경 이력을 보는 도구와 원격 저장소를 둘 수 있는 서비스</p></div><div><h2>Python</h2><p>파일 정리, 테스트, 백엔드 같은 일을 코드로 실행하는 언어</p></div></div>
@@ -150,10 +183,10 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
     <p class="prompt-status" role="status"></p>
   </section>
   <aside class="done"><b>여기까지 됐으면 다음으로</b><p>현재 폴더를 확인하고, 파일 변경을 읽고, 로컬 커밋을 만들었어요.</p></aside>
-  <div class="pager"><a href="#codex">← Codex·cx·작업 규칙</a><a class="next" href="#docker">Docker·Compose →</a></div>
+  <div class="pager"><a href="#permissions">← 권한 요청 줄이기</a><a class="next" href="#docker">Docker·Compose →</a></div>
 </article>
 <article id="docker" aria-labelledby="title-docker">
-  <div class="eyebrow">05 / 09 · Docker·Compose</div>
+  <div class="eyebrow">06 / 10 · Docker·Compose</div>
   <h1 id="title-docker" tabindex="-1">NAS 위에 개발 환경 올리기</h1>
   <p class="lead">프로젝트마다 다른 도구 버전이 필요해지면 Docker로 개발 환경을 따로 꾸립니다. Synology에서는 Container Manager로 Docker 컨테이너와 프로젝트를 관리할 수 있습니다.</p>
   <div class="cards concepts" style="--columns:3"><div><h2>이미지</h2><p>도구와 실행에 필요한 파일을 담은 재사용 가능한 틀</p></div><div><h2>컨테이너</h2><p>이미지로 만든 실행 환경</p></div><div><h2>마운트·Compose</h2><p>폴더를 연결하고 그 구성을 파일에 기록</p></div></div>
@@ -173,7 +206,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="pager"><a href="#git-python">← 터미널·Git·Python</a><a class="next" href="#mobile">모바일·Tailscale·SSH →</a></div>
 </article>
 <article id="mobile" aria-labelledby="title-mobile">
-  <div class="eyebrow">06 / 09 · 모바일·Tailscale·SSH</div>
+  <div class="eyebrow">07 / 10 · 모바일·Tailscale·SSH</div>
   <h1 id="title-mobile" tabindex="-1">집 밖에서도 같은 작업 이어가기</h1>
   <p class="lead">집 Wi‑Fi 안에서 PC로 SSH 접속을 먼저 확인한 뒤, 모바일 데이터에서도 접속해 보세요.</p>
   <div class="cards concepts" style="--columns:3"><div><h2>Tailscale</h2><p>승인한 내 기기들이 서로 찾아갈 수 있는 네트워크</p></div><div><h2>SSH</h2><p>네트워크를 통해 NAS의 명령줄에 로그인하는 방식</p></div><div><h2>Termius</h2><p>휴대폰에서 SSH 연결을 열고 쓰는 터미널 앱</p></div></div>
@@ -194,7 +227,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="pager"><a href="#docker">← Docker·Compose</a><a class="next" href="#web">웹 프런트·백엔드 →</a></div>
 </article>
 <article id="web" aria-labelledby="title-web">
-  <div class="eyebrow">07 / 09 · 웹 프런트·백엔드</div>
+  <div class="eyebrow">08 / 10 · 웹 프런트·백엔드</div>
   <h1 id="title-web" tabindex="-1">웹 화면 뒤에서 무슨 일이 일어날까</h1>
   <p class="lead">웹 프로젝트를 만든다면 화면을 먼저 열고, 데이터가 필요해질 때 API를 붙여 보세요.</p>
   <div class="cards concepts" style="--columns:3"><div><h2>프런트엔드</h2><p>브라우저에서 사용자가 보고 클릭하는 화면</p></div><div><h2>백엔드·API</h2><p>화면의 요청을 받아 결과를 돌려주는 서버와 요청 규칙</p></div><div><h2>데이터 저장소</h2><p>페이지를 닫거나 서비스를 재시작한 뒤에도 남아야 할 정보</p></div></div>
@@ -214,7 +247,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="pager"><a href="#mobile">← 모바일·Tailscale·SSH</a><a class="next" href="#unity">Unity 개발 →</a></div>
 </article>
 <article id="unity" aria-labelledby="title-unity">
-  <div class="eyebrow">08 / 09 · Unity 개발</div>
+  <div class="eyebrow">09 / 10 · Unity 개발</div>
   <h1 id="title-unity" tabindex="-1">게임은 PC에서 열어 확인하기</h1>
   <p class="lead">Unity는 게임 화면과 동작을 편집하고 실행해 보는 개발 도구입니다. 게임을 만들 때 이 장을 따라가세요.</p>
   <div class="cards concepts" style="--columns:2"><div><h2>NAS·Codex</h2><p>코드와 설정을 수정하고 Git 변경 내용 검토</p></div><div><h2>PC·Unity</h2><p>씬, 입력, 그래픽을 실제로 열어 테스트하고 빌드</p></div></div>
@@ -232,13 +265,13 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="pager"><a href="#web">← 웹 프런트·백엔드</a><a class="next" href="#check">최종 체크·오류 질문 →</a></div>
 </article>
 <article id="check" aria-labelledby="title-check">
-  <div class="eyebrow">09 / 09 · 최종 체크·오류 질문</div>
+  <div class="eyebrow">10 / 10 · 최종 체크·오류 질문</div>
   <h1 id="title-check" tabindex="-1">나만의 작업 흐름 완성하기</h1>
   <p class="lead">처음에는 기본 항목만 체크해도 됩니다. Docker, 모바일, 웹, Unity는 필요해질 때 추가하세요.</p>
 
   <div class="prose">
     <h2>기본 환경</h2>
-    <div class="checklist"><label><input type="checkbox" data-check="beginner-dsm"> DSM 로그인과 연습 파일 확인</label><label><input type="checkbox" data-check="beginner-codex"> Codex로 연습 파일을 수정하고 변경 확인</label><label><input type="checkbox" data-check="beginner-rules"> AGENTS.md에 내 작업 규칙 기록</label><label><input type="checkbox" data-check="beginner-git"> Git으로 변경을 검토하고 로컬 커밋 작성</label></div><h2>필요할 때 추가</h2><div class="checklist"><label><input type="checkbox" data-check="beginner-docker"> 컨테이너에서 만든 파일이 NAS 폴더에 남는지 확인</label><label><input type="checkbox" data-check="beginner-mobile"> 셀룰러에서 Termius로 NAS에 SSH 접속</label><label><input type="checkbox" data-check="beginner-web"> 브라우저에서 연습 웹과 API 응답 확인</label><label><input type="checkbox" data-check="beginner-unity"> PC의 Unity 에디터에서 Play 모드 확인</label><label><input type="checkbox" data-check="beginner-backup"> 중요한 프로젝트와 앱 데이터의 백업 및 복원 확인</label></div><p>체크는 이 브라우저에 저장됩니다. 다른 기기에서 가이드를 열면 그 기기에서 다시 체크할 수 있습니다.</p>
+    <div class="checklist"><label><input type="checkbox" data-check="beginner-dsm"> DSM 로그인과 연습 파일 확인</label><label><input type="checkbox" data-check="beginner-codex"> Codex로 연습 파일을 수정하고 변경 확인</label><label><input type="checkbox" data-check="beginner-rules"> AGENTS.md에 내 작업 규칙 기록</label><label><input type="checkbox" data-check="beginner-git"> Git으로 변경을 검토하고 로컬 커밋 작성</label><label><input type="checkbox" data-check="beginner-permissions"> 연습 작업에서 반복 승인이 줄었는지 확인</label></div><h2>필요할 때 추가</h2><div class="checklist"><label><input type="checkbox" data-check="beginner-docker"> 컨테이너에서 만든 파일이 NAS 폴더에 남는지 확인</label><label><input type="checkbox" data-check="beginner-mobile"> 셀룰러에서 Termius로 NAS에 SSH 접속</label><label><input type="checkbox" data-check="beginner-web"> 브라우저에서 연습 웹과 API 응답 확인</label><label><input type="checkbox" data-check="beginner-unity"> PC의 Unity 에디터에서 Play 모드 확인</label><label><input type="checkbox" data-check="beginner-backup"> 중요한 프로젝트와 앱 데이터의 백업 및 복원 확인</label></div><p>체크는 이 브라우저에 저장됩니다. 다른 기기에서 가이드를 열면 그 기기에서 다시 체크할 수 있습니다.</p>
   </div>
   <div class="prose">
     <h2>구성을 가볍게 유지하기</h2>
