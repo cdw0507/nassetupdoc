@@ -80,20 +80,31 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="eyebrow">01 / 12 · 시작하기</div>
   <h1 id="title-map" tabindex="-1">cx 환경을 한 번에 준비하기</h1>
   <p class="lead">DS920+에서 쓰는 cx 환경을 DS925neo+에 옮깁니다. 공통 도구와 작업 규칙을 한 번에 준비하고, 설치가 끝나면 cx n에서 만들 것을 고릅니다.</p>
+  <div class="prose">
+    <h2>처음이라면 이것부터 준비하세요</h2>
+    <ol>
+      <li><b>NAS와 PC를 집 네트워크에 연결합니다.</b> 새 NAS에 드라이브를 장착하고 공유기에 연결한 뒤, 같은 집 네트워크의 PC 브라우저에서 NAS 설치 화면을 찾습니다. 안내에 따라 DSM을 설치하고 관리자 계정을 만듭니다. 쓰던 드라이브에 자료가 있다면 초기화 전에 백업하세요. <a href="https://find.synology.com/">Synology Web Assistant 열기</a></li>
+      <li><b>ChatGPT에 내 계정으로 로그인합니다.</b> 아래 요청문을 붙여 넣을 곳입니다. NAS에 직접 작업할 수 있는 Codex를 아직 연결하지 않았다면, 첫 접속과 설치부터 안내받을 수 있습니다. 친구의 ChatGPT 요금제나 계정을 그대로 쓸 필요는 없습니다.</li>
+      <li><b>GitHub는 직접 가입합니다.</b> 브라우저에서 무료 계정을 만들고 가입 이메일을 인증합니다. GitHub는 프로젝트를 인터넷에 보관하고 푸시하거나 Pages로 공유할 때 씁니다. 계정이 아직 없어도 NAS에 로컬 프로젝트를 만들 수 있습니다. <a href="https://github.com/signup">GitHub 가입하기</a></li>
+    </ol>
+    <p><b>Git과 cx는 미리 설치할 필요가 없습니다.</b> Git은 회원가입 없이 로컬 변경 이력을 남기는 프로그램입니다. 아래 요청에 Container Manager, 개발 컨테이너의 Git 설치, 새 <code>cx</code> 만들기가 들어 있습니다. Tailscale과 Termius는 모바일 원격 접속을 할 때, Unity 계정과 빌드 도구는 게임을 만들 때 준비하면 됩니다.</p>
+    <p class="sources"><a href="https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github">GitHub 회원가입 공식 도움말</a></p>
+  </div>
   <section class="prompt" aria-labelledby="ask-map">
     <div class="prompt-head"><h2 id="ask-map">cx 전체 설정 요청</h2><button class="prompt-copy" type="button" hidden>전체 요청 복사</button></div>
     <p class="setup-intro">한 번 복사해 ChatGPT에 붙여 넣으세요. 이미 NAS의 작업 환경에 연결한 Codex가 있다면 거기에 붙여 넣어도 됩니다. 지금 만들 것을 정할 필요는 없습니다. 아래 네 가지 메뉴가 모두 포함되어 있습니다.</p>
     <details class="setup-details"><summary>복사할 요청문 전체 보기</summary>
-      <pre class="prompt-text" tabindex="0">내 Synology DS925neo+에 DS920+ 사용자가 쓰는 방식을 바탕으로, 초보자가 바로 쓸 수 있는 cx 개발 환경을 구성해 줘. 내가 만들 프로젝트 종류와 기술을 먼저 고르는 과정은 생략해 줘. 아래 설정과 네 가지 선택을 한 번에 준비한 뒤 소개 페이지 예제로 확인해 줘.
+      <pre class="prompt-text" tabindex="0">내 새 Synology DS925neo+에 DS920+ 사용자의 방식을 바탕으로 cx 개발 환경을 처음부터 구성해 줘. 내 NAS에는 아직 cx나 개발용 Git이 없고 GitHub 계정과 연결도 준비되지 않았을 수 있어. 아래 설정과 네 가지 메뉴를 한 번에 준비한 뒤, 소개 페이지 예제로 확인해 줘. 만들 프로젝트나 기술을 먼저 고르라고 묻지 마.
 
 진행 방법
-- 먼저 네가 접근할 수 있는 환경을 읽기 전용으로 확인해. DSM과 Container Manager, 실행 중인 위치(PC·NAS 호스트·개발 컨테이너), CPU 아키텍처, NAS 폴더, 기존 cx, GitHub 연결, Docker·Compose를 확인하고 이미 설치된 것과 작업 중인 파일을 보존해. 확인 가능한 정보는 네가 직접 확인하고, 폴더·도구·이름 같은 되돌릴 수 있는 선택에는 아래 기본값을 사용해.
+- 먼저 네가 PC에서 작업하는지 NAS에 연결돼 있는지 확인해. NAS에 연결돼 있다면 DSM 설치 상태, Container Manager와 Docker Compose 사용 가능 여부, 볼륨과 공유 폴더 위치를 읽기 전용으로 확인해. 새 NAS에 cx가 있는지 묻지 말고 아래 구성으로 새로 준비해. 설치를 재시도하고 있다면 이미 만들어진 폴더와 파일을 보존해. 폴더 이름 같은 되돌릴 수 있는 선택에는 아래 기본값을 사용해.
 - NAS에 직접 접근할 수 없는 채팅이라면 설치했다고 보고하지 말고, 내가 실행할 위치와 필요한 준비를 한 묶음으로 줘. NAS 접근이나 내가 직접 해야 하는 로그인, 기존 데이터를 변경할 승인처럼 진행을 막는 항목만 한 번에 묶어서 물어봐. 내 비밀번호·토큰·인증 파일·서명 키를 요청하거나 출력하지 마. 답을 기다리는 동안 할 수 있는 일은 먼저 진행해.
+- GitHub 계정이 없다면 브라우저에서 github.com/signup을 열어 계정을 만들고 이메일을 인증하는 방법만 알려줘. 가입과 로그인은 내가 직접 할게. 그동안 로컬 Git과 소개 페이지를 먼저 준비하고, 인증이 끝난 뒤 GitHub에 연결해 줘. 저장소는 처음에 Private을 기본으로 하고, Pages용 공개 저장소는 내가 공유를 원할 때 따로 만들게 해 줘.
 
 공통 개발 환경과 cx
 - DSM의 Container Manager와 Docker Compose로 x86-64 Linux 개발 환경을 준비해. Bash·Git·Node.js·공식 Codex CLI를 개발 이미지에 두고 Python은 프로젝트별 가상 환경을 쓸 수 있게 해. 원래 환경의 개별 버전보다 새 장비에서 호환되고 지원되는 조합을 우선하고 실제 설치 버전을 기록해.
 - NAS의 개발 공유 폴더에 projects와 비공개 codex-home을 두고, 개발 컨테이너의 /workspace와 개발 계정 홈으로 각각 마운트해. 실제 호스트 경로와 UID/GID는 NAS에서 확인해. 프로젝트와 Codex 설정·세션이 컨테이너 재생성 후에도 남는지 확인해. Codex와 GitHub는 내 계정으로 로그인하게 해. 기존 환경의 ChatGPT Pro 100은 참고 정보이며 내 계정 요금은 바꾸지 마.
-- cx 실행기는 기존 설치가 있다면 재사용해. 없다면 cx n에서 새 프로젝트를 만들고, 기존 프로젝트를 목록에서 골라 같은 작업 폴더에서 Codex를 다시 여는 기능을 만들어 줘. 각 프로젝트에 Git, README.md, AGENTS.md를 준비해. 폴더 이름이 꼭 필요할 때만 기술 용어 없이 알려줘.
+- cx 실행기를 새로 만들어 줘. cx n에서 새 프로젝트를 만들고, 나중에 이미 만든 프로젝트를 목록에서 골라 같은 작업 폴더에서 Codex를 다시 열 수 있게 해. 각 프로젝트에 Git, README.md, AGENTS.md를 준비해. 폴더 이름이 꼭 필요할 때만 기술 용어 없이 알려줘.
 - cx n 메뉴에는 ① 소개 페이지(HTML·CSS·JavaScript, 공개 배포는 별도 Public 저장소의 GitHub Pages), ② 파일 정리 도구(Python으로 샘플 파일 목록을 CSV로 출력), ③ 공유 장보기 웹 앱(Next.js 프런트와 FastAPI 백엔드 컨테이너, NAS에 SQLite 보관), ④ Unity Android 게임(Unity C#과 실제 기기 확인용 APK)을 모두 넣어. 각 항목에 만들어지는 결과와 여는 방법을 한 줄씩 보여줘. 처음에는 소개 페이지 샘플만 만들고 브라우저에서 열 수 있는지 확인해. 웹 앱과 Unity의 실제 배포나 큰 도구 설치는 해당 선택을 처음 사용할 때 진행해.
 - 승인 창을 줄이기 위해 Codex는 지원된다면 workspace-write, on-request, auto_review를 사용하고, 평소 파일 읽기·수정·로컬 테스트는 작업 폴더 안에서 진행해. 반복 승인 원인은 Codex 정책, NAS 파일 권한, 서비스 로그인, 격리 오류로 구분해. 필요한 경로와 권한만 주고 시스템 전체나 Docker 소켓을 개발 컨테이너에 일괄 연결하지 마.
 - cx의 상태 확인, 백업, Codex Docker Upgrade 메뉴를 준비해. 업그레이드는 현재 작업·이미지·마운트를 확인하고 개발 홈을 비공개로 백업한 뒤, 원하는 Codex 버전을 넣은 후보 이미지를 별도 임시 홈에서 시험해. 기존 인증 정보는 후보에 복사하지 마. 버전, 파일 쓰기, 격리가 통과하면 현재 작업 종료와 되돌릴 방법을 확인한 후 개발 서비스만 교체해.
@@ -242,7 +253,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <dt>GitHub Pages</dt><dd>저장소의 HTML 파일을 브라우저로 볼 수 있는 웹 주소로 게시합니다. 이 가이드도 Pages로 열립니다. 저장소는 파일과 이력을 보는 곳이고, Pages 주소는 만들어진 웹 화면을 보는 곳입니다. 연습 저장소는 비공개로 두고, GitHub Free에서 Pages를 쓰려면 공개할 파일을 별도 공개 저장소에 올리세요. <a href="#web">웹 장에서 공개 범위와 배포 방식 보기</a></dd>
 </dl>
 <h2>첫 실습은 브라우저에서</h2>
-<ol><li>GitHub에 내 계정으로 로그인하고 New repository를 누릅니다.</li><li>연습 이름을 적고 Private을 선택한 뒤 README를 추가합니다. README는 프로젝트를 열었을 때 먼저 보이는 소개 파일입니다.</li><li>README의 연필 버튼으로 한 줄을 바꾸고 커밋 메시지를 적습니다. 변경 이력에서 새 커밋을 확인합니다.</li></ol>
+<ol><li><a href="https://github.com/signup">GitHub에서 무료 계정을 만들고</a> 이메일을 인증합니다. 로그인 후 New repository를 누릅니다. 이 연습은 브라우저에서 하므로 Git을 미리 설치할 필요가 없습니다.</li><li>연습 이름을 적고 Private을 선택한 뒤 README를 추가합니다. README는 프로젝트를 열었을 때 먼저 보이는 소개 파일입니다.</li><li>README의 연필 버튼으로 한 줄을 바꾸고 커밋 메시지를 적습니다. 변경 이력에서 새 커밋을 확인합니다.</li></ol>
 <p>그다음 Codex에게 내 PC에 연습 저장소를 Clone하는 방법을 물어보세요. <code>git status -sb</code>는 지금 바뀐 파일과 작업 중인 브랜치를, <code>git diff</code>는 Git이 추적하는 파일에서 바뀐 줄을 보여줍니다. 새 파일은 목록에서 찾고 직접 열어보거나 스테이징 후 <code>git diff --cached</code>로 확인합니다.</p>
 <p class="sources"><a href="https://docs.github.com/en/get-started/using-github/hello-world">GitHub 첫 저장소 실습</a><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages 공식 도움말</a></p>
 <h2>Python은 필요한 프로젝트부터</h2><p>파일 목록을 만들거나 테스트를 돌릴 때 쓰기 좋습니다. 프로젝트마다 서로 다른 라이브러리를 쓰게 되면 <b>가상 환경</b>으로 설치 공간을 분리합니다. 의존성은 프로젝트 문서나 목록에 기록하고, 가상 환경 폴더와 인증 정보는 Git에서 제외합니다.</p>
