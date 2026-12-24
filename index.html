@@ -115,7 +115,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
       <dt>승인 요청을 줄인 구성</dt><dd>Codex 사용자 설정에 <code>workspace-write</code>, <code>on-request</code>, <code>auto_review</code>가 있고, 별도 실행 규칙에 허용된 명령 패턴이 저장돼 있었습니다. 개발용 홈과 프로젝트 경로를 유지하고, 자주 쓰는 도구도 같은 작업 환경에 미리 둔 구조입니다. 저장된 규칙 전체를 복사할 필요는 없습니다. 연습 프로젝트에서 반복되는 동작을 확인한 뒤 필요한 범위만 설정합니다.</dd>
       <dt>계정, GitHub와 작업 규칙</dt><dd>ChatGPT Pro 100을 사용합니다. 이 가이드는 Git 로컬 커밋과 GitHub 원격 저장소를 거쳐 Pages에 게시되며 GitHub 연결과 <code>gh</code> 인증을 확인했습니다. 실제 공통 지침에는 한국어로 작업, 시작 전 브랜치·HEAD·Git 상태 확인, 기존 변경 보존, 변경 확인과 테스트, 인수인계 기록, 비밀값 제외, 승인받은 범위에서만 공개·배포가 포함됩니다. 친구는 자기 계정으로 로그인하고 이 원칙을 새 <code>AGENTS.md</code>에 옮기면 됩니다.</dd>
       <dt>Unity와 선택 도구</dt><dd>NAS 개발 홈에 Unity Linux Editor 2022.3.62f3과 Android 빌드 도구를 설치한 기록과 에디터 파일이 있습니다. APK 빌드 보조 스크립트와 별도 Python·Blender 도구도 확인했습니다. 게임을 만들 때만 추가하세요. 새 장비에서 Unity 라이선스, 실제 빌드, 서명은 각각 확인해야 합니다.</dd>
-      <dt>모바일과 웹</dt><dd>휴대폰에서 Tailscale을 연결하고 Termius로 NAS에 SSH 접속합니다. 사용자 설명에 따르면 GeniusTrading은 NAS에서 프런트엔드와 백엔드를 Docker로 각각 돌리고 Tailscale 웹 주소로 접속합니다. 이 가이드는 GitHub Pages에서 HTML 파일을 제공합니다. <a href="#web">웹 장</a>에서 두 구성을 비교합니다. 실제 서비스 주소, Tailscale 공개 범위, 컨테이너 이미지와 포트는 이 세션에서 확인하지 못했습니다.</dd>
+      <dt>모바일과 웹</dt><dd>휴대폰에서 Tailscale을 연결하고 Termius로 NAS에 SSH 접속합니다. GeniusTrading은 Synology의 Tailscale 패키지에 설정한 Funnel을 통해 NAS의 Next.js 프런트엔드로 연결되고, 프런트가 내부 Python·FastAPI 백엔드에 API 요청을 전달합니다. 배포 기록과 설정을 대조하고, Tailscale에 로그인하지 않은 환경에서 공개 화면과 API 상태 응답이 열리는 것도 확인했습니다. <a href="#web">웹 장</a>에서 GitHub Pages와 비교합니다.</dd>
     </dl>
     <h2>새 NAS에 옮길 순서</h2>
     <p>DSM 연습 폴더 → 내 계정으로 Codex 첫 실행 → Git으로 변경 확인 → 개발 컨테이너에 영속 홈과 프로젝트 폴더 연결 → 승인 요청 확인 → 모바일 접속 순으로 하나씩 성공시켜 보세요. Unity와 웹 서버는 만들 프로젝트가 생겼을 때 추가하면 됩니다. 현재 실행 중인 NAS 호스트의 이미지 태그와 cx 본체 설치본은 이 컨테이너에서 확인할 수 없었습니다. 아래 요청문은 확인한 작업 흐름을 새 환경에서 재현하기 위한 것입니다.</p>
@@ -288,16 +288,23 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="cards concepts" style="--columns:3"><div><h2>프런트엔드</h2><p>브라우저에서 사용자가 보고 클릭하는 화면</p></div><div><h2>백엔드·API</h2><p>화면의 요청을 받아 결과를 돌려주는 서버와 요청 규칙</p></div><div><h2>데이터 저장소</h2><p>페이지를 닫거나 서비스를 재시작한 뒤에도 남아야 할 정보</p></div></div>
   <div class="prose">
     <h2>GeniusTrading처럼 서버가 일해야 하는 앱</h2>
-    <p>GeniusTrading은 NAS에서 <b>프런트엔드와 백엔드를 각각 Docker 컨테이너로 실행</b>하고, <b>Tailscale 웹 주소</b>로 접속하는 실제 사례입니다. 예를 들어 데이터 대시보드에서 새로고침을 누르면 화면은 API에 요청을 보내고, 백엔드는 서버 쪽에서 데이터를 읽거나 계산해 결과를 돌려줍니다. 이 예시는 역할을 보여주기 위한 것이며 GeniusTrading의 실제 API·저장 구조는 확인하지 않았습니다.</p>
+    <p>GeniusTrading의 배포 설정은 NAS에서 <b>Next.js 프런트엔드와 Python·FastAPI 백엔드</b>를 각각 Docker 컨테이너로 실행합니다. 브라우저가 보내는 일반 <code>/api/</code> 요청은 Next.js가 Compose 내부의 백엔드로 전달합니다. 백엔드는 시세와 종목 조회를 처리하고 데이터를 미리 받아 캐시에 저장하는 작업도 수행합니다. 사용자와 관심종목은 SQLite에 기록하며, 데이터 폴더를 NAS에 연결해 컨테이너를 교체해도 데이터가 남게 구성했습니다.</p>
     <ul>
       <li><b>공통 데이터.</b> 휴대폰과 PC에서 같은 기록을 보려면 서버에서 데이터를 관리할 수 있습니다.</li>
       <li><b>로그인과 권한.</b> 사람마다 볼 수 있는 데이터가 다르면 백엔드에서 요청마다 로그인과 접근 권한을 확인합니다.</li>
       <li><b>서버가 맡을 계산과 비밀값.</b> 외부 API 호출에 필요한 비밀 키는 서버에 보관하고, 화면에는 필요한 결과만 보냅니다. 브라우저에 전달되는 JavaScript는 방문자가 열어볼 수 있습니다. 주기적 데이터 수집 같은 일은 브라우저가 닫혀 있어도 서버가 수행할 수 있습니다.</li>
     </ul>
     <h2>Docker를 둘로 나누면 편한 이유</h2>
-    <p>화면 변경과 API 변경을 따로 배포하고, 장애가 나면 어느 서비스의 로그를 볼지 좁힐 수 있습니다. Compose에서는 두 서비스가 같은 내부 네트워크에서 이름으로 통신합니다. 예를 들어 브라우저가 보낸 <code>/api/</code> 요청을 웹 입구의 <b>리버스 프록시</b>가 Docker 내부 백엔드로 전달하면, 백엔드 포트를 별도로 공개할 필요가 줄어듭니다. 아래는 그런 구성을 새로 만들 때의 예시입니다.</p>
-    <p class="route"><span>브라우저</span> → <span>Tailscale 웹 주소</span> → <span>프런트 · 프록시</span> → <span>내부 백엔드 API</span></p>
-    <p><b>DDNS</b>는 바뀔 수 있는 IP 주소에 계속 쓸 수 있는 이름을 연결하는 방식입니다. Tailscale의 <b>MagicDNS</b>는 내 Tailscale 네트워크에서 숫자 IP 대신 기기 이름으로 찾아가게 합니다. <code>.ts.net</code> 같은 HTTPS 주소의 접속 범위는 설정에 따라 달라집니다. <b>Serve</b>는 정책상 허용된 Tailscale 네트워크 접속자에게, <b>Funnel</b>은 인터넷 방문자에게 서비스를 엽니다. GeniusTrading에 어느 방식이 적용돼 있는지는 확인하지 않았습니다.</p>
+    <p>화면 변경과 API 변경을 따로 배포하고, 장애가 나면 어느 서비스의 로그를 볼지 좁힐 수 있습니다. GeniusTrading에서 Next.js는 브라우저의 요청을 받아 화면을 제공하고, 일반 API 요청은 Docker 네트워크의 서비스 이름을 사용해 FastAPI로 전달합니다. 이런 전달 역할을 <b>리버스 프록시</b>라고 합니다.</p>
+    <p class="route"><span>외부 브라우저</span> → <span>Tailscale Funnel</span> → <span>NAS · Next.js</span> → <span>Docker 내부 · FastAPI</span></p>
+    <dl class="inventory">
+      <dt>저장소에 정의된 프런트</dt><dd>Next.js 14를 Node.js 20 기반 이미지에서 실행합니다. 웹 서비스 포트는 <code>3000</code>이고 Funnel 기록에서도 이 포트로 전달합니다.</dd>
+      <dt>저장소에 정의된 백엔드</dt><dd>Python 3.12 기반 이미지에서 FastAPI를 <code>8000</code>으로 실행합니다. Compose 파일에는 두 포트 모두 NAS 호스트에 매핑되어 있습니다. 외부에서 확인한 경로는 Funnel을 거쳐 프런트로 들어가는 HTTPS 경로입니다. NAS 방화벽과 백엔드 포트의 직접 접근 범위는 호스트에 접근해야 확인할 수 있습니다.</dd>
+      <dt>웹 화면과 별도로 정의한 작업</dt><dd>Compose에는 화면과 API 외에 예약 작업과 주식·코인 관련 작업을 담당하는 서비스도 정의돼 있습니다. 서버에 두면 브라우저를 닫아도 이런 작업을 별도로 실행할 수 있습니다.</dd>
+    </dl>
+    <h2>GeniusTrading의 웹 주소는 Funnel</h2>
+    <p>운영 기록에는 <b>Synology의 Tailscale 패키지에서 Funnel을 사용해 웹 프런트로 연결</b>한다고 적혀 있습니다. 2026년 12월 24일, Tailscale에 로그인하지 않은 환경에서 해당 HTTPS 주소의 Next.js 화면과 백엔드 상태 응답이 모두 열리는 것을 확인했습니다. 이처럼 저장소를 Private으로 유지하면서 별도로 운영하는 웹 주소만 공개할 수 있습니다.</p>
+    <p><b>DDNS</b>는 바뀔 수 있는 IP 주소에 계속 쓸 수 있는 이름을 연결하는 방식입니다. Tailscale의 <b>MagicDNS</b>는 내 Tailscale 네트워크에서 숫자 IP 대신 기기 이름으로 찾아가게 합니다. <code>.ts.net</code> 주소를 받았을 때는 공개 범위를 따로 확인하세요. <b>Serve</b>는 정책상 허용된 Tailscale 네트워크 접속자에게, <b>Funnel</b>은 인터넷 방문자에게 서비스를 엽니다. 앱의 관리자 기능에 로그인해야 하는지는 그 앱의 권한 설정에서 따로 결정합니다.</p>
     <p class="sources"><a href="https://docs.docker.com/compose/how-tos/networking/">Compose 네트워크</a><a href="https://tailscale.com/docs/features/magicdns">MagicDNS</a><a href="https://tailscale.com/docs/use-cases/application-testing/share-local-dev-server-with-team">Tailscale Serve</a><a href="https://tailscale.com/docs/features/tailscale-funnel">Tailscale Funnel</a></p>
     <h2>안내서처럼 파일만 보내면 되는 사이트</h2>
     <p>이 가이드의 글과 구조는 <b>HTML</b>, 색과 배치는 <b>CSS</b>, 챕터 이동과 체크 동작은 <b>JavaScript</b>로 만듭니다. GitHub Pages는 이 파일들을 방문자 브라우저에 전달하고, 체크 상태는 각자의 브라우저에 저장됩니다. 이렇게 문서, 소개 페이지, 포트폴리오처럼 공개 파일들로 완성되는 사이트는 Pages에 올리면 편합니다. NAS를 계속 켜두거나 Docker 웹 서버, 포트, Tailscale 접속을 관리할 일 없이 링크 하나로 공유할 수 있습니다.</p>

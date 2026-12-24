@@ -31,3 +31,8 @@
 
 - 사용자 설명을 바탕으로 GeniusTrading의 NAS 프런트·백엔드 Docker와 Tailscale 웹 주소를 기록하고, GitHub Pages의 정적 배포 방식과 비교했다. GitHub Free의 Public 조건 및 저장소와 사이트 공개 범위 차이, MagicDNS·Serve·Funnel을 공식 문서와 대조했다.
 - Chromium 320·390·1366px에서 문서 탐색과 웹 장 요청문 복사를 확인했다. 실제 GeniusTrading의 접속 정책, API와 저장 구조는 미확인이다.
+
+## 2026-12-24 · GeniusTrading 배포 확인
+
+- 접근 가능한 비공개 저장소의 Compose·Dockerfile·Next.js 재작성 규칙·백엔드 데이터 모듈·운영 기록을 읽기 전용 검토했다. Synology Tailscale Funnel, Next.js에서 FastAPI로 이어지는 일반 API 경로, SQLite와 영속 폴더 구성을 가이드에 반영했다.
+- Tailscale에 로그인하지 않은 세션에서 공개 HTTPS 프런트엔드와 백엔드 상태 응답 HTTP 200을 확인했다. NAS 호스트의 현재 컨테이너 목록·이미지·방화벽·Funnel 설정은 직접 조회하지 않았고, 인증 영역이나 거래 동작은 시험하지 않았다. 실제 호스트 주소와 설정 원문은 공개 문서에 넣지 않았다.

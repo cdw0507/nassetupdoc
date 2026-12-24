@@ -10,4 +10,4 @@ NAS를 처음 쓰는 사람이 DS925neo+에서 DS920+ 사용자의 cx 개발 흐
 
 5장에서는 반복 승인 원인을 구분하고, 6장에서는 GitHub 계정으로 비공개 연습 저장소를 만들고 커밋을 확인하는 방법을 소개합니다. Docker, 모바일 접속, 웹, Unity는 필요할 때 추가할 수 있습니다.
 
-9장에서는 GeniusTrading의 NAS·Docker·Tailscale 구성과 이 문서의 GitHub Pages 배포를 비교하고, GitHub Free의 공개 저장소 조건을 설명합니다.
+9장에서는 설정과 공개 HTTPS 응답을 확인한 GeniusTrading의 Next.js·FastAPI·Tailscale Funnel 구성과 이 문서의 GitHub Pages 배포를 비교합니다.
