@@ -115,7 +115,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
       <dt>승인 요청을 줄인 구성</dt><dd>Codex 사용자 설정에 <code>workspace-write</code>, <code>on-request</code>, <code>auto_review</code>가 있고, 별도 실행 규칙에 허용된 명령 패턴이 저장돼 있었습니다. 개발용 홈과 프로젝트 경로를 유지하고, 자주 쓰는 도구도 같은 작업 환경에 미리 둔 구조입니다. 저장된 규칙 전체를 복사할 필요는 없습니다. 연습 프로젝트에서 반복되는 동작을 확인한 뒤 필요한 범위만 설정합니다.</dd>
       <dt>계정, GitHub와 작업 규칙</dt><dd>ChatGPT Pro 100을 사용합니다. 이 가이드는 Git 로컬 커밋과 GitHub 원격 저장소를 거쳐 Pages에 게시되며 GitHub 연결과 <code>gh</code> 인증을 확인했습니다. 실제 공통 지침에는 한국어로 작업, 시작 전 브랜치·HEAD·Git 상태 확인, 기존 변경 보존, 변경 확인과 테스트, 인수인계 기록, 비밀값 제외, 승인받은 범위에서만 공개·배포가 포함됩니다. 친구는 자기 계정으로 로그인하고 이 원칙을 새 <code>AGENTS.md</code>에 옮기면 됩니다.</dd>
       <dt>Unity와 선택 도구</dt><dd>NAS 개발 홈에 Unity Linux Editor 2022.3.62f3과 Android 빌드 도구를 설치한 기록과 에디터 파일이 있습니다. APK 빌드 보조 스크립트와 별도 Python·Blender 도구도 확인했습니다. 게임을 만들 때만 추가하세요. 새 장비에서 Unity 라이선스, 실제 빌드, 서명은 각각 확인해야 합니다.</dd>
-      <dt>모바일과 웹</dt><dd>사용 방식은 Tailscale로 NAS에 접근하고 휴대폰의 Termius 같은 앱으로 SSH에 로그인하는 흐름입니다. DSM의 실제 SSH 포트와 Tailscale 정책은 컨테이너에서 조회하지 못했습니다. 이 가이드 자체는 GitHub Pages의 정적 HTML입니다. 별도 웹 앱의 프런트·백엔드 이미지나 포트는 확인하지 못했으므로, 웹 장에서 새 프로젝트용 구성을 안내합니다.</dd>
+      <dt>모바일과 웹</dt><dd>휴대폰에서 Tailscale을 연결하고 Termius로 NAS에 SSH 접속합니다. 사용자 설명에 따르면 GeniusTrading은 NAS에서 프런트엔드와 백엔드를 Docker로 각각 돌리고 Tailscale 웹 주소로 접속합니다. 이 가이드는 GitHub Pages에서 HTML 파일을 제공합니다. <a href="#web">웹 장</a>에서 두 구성을 비교합니다. 실제 서비스 주소, Tailscale 공개 범위, 컨테이너 이미지와 포트는 이 세션에서 확인하지 못했습니다.</dd>
     </dl>
     <h2>새 NAS에 옮길 순서</h2>
     <p>DSM 연습 폴더 → 내 계정으로 Codex 첫 실행 → Git으로 변경 확인 → 개발 컨테이너에 영속 홈과 프로젝트 폴더 연결 → 승인 요청 확인 → 모바일 접속 순으로 하나씩 성공시켜 보세요. Unity와 웹 서버는 만들 프로젝트가 생겼을 때 추가하면 됩니다. 현재 실행 중인 NAS 호스트의 이미지 태그와 cx 본체 설치본은 이 컨테이너에서 확인할 수 없었습니다. 아래 요청문은 확인한 작업 흐름을 새 환경에서 재현하기 위한 것입니다.</p>
@@ -221,7 +221,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <dt>브랜치 · main</dt><dd><code>main</code>은 보통 프로젝트의 기본 작업 흐름입니다. 새 기능을 별도 브랜치에서 작업한 뒤 확인해서 합칠 수 있습니다. 변경을 확인하고 합쳐 달라는 GitHub 요청이 Pull Request입니다.</dd>
   <dt>Clone · Push · Pull</dt><dd>Clone은 GitHub의 저장소를 처음 내 컴퓨터로 복제하는 일입니다. Push는 내 커밋을 GitHub로 보내고, Pull은 원격의 변경을 내려받아 내 작업 흐름에 반영합니다.</dd>
   <dt>Private · Public</dt><dd>Private 저장소는 접근 권한이 있는 계정이 봅니다. Public 저장소는 누구나 소스와 기록을 볼 수 있습니다. 연습은 Private 저장소로 시작하고 비밀번호, 개인 키, 토큰을 프로젝트 파일이나 커밋에 넣지 마세요.</dd>
-  <dt>GitHub Pages</dt><dd>저장소의 HTML 파일을 브라우저로 볼 수 있는 웹 주소로 게시합니다. 이 가이드도 Pages로 열립니다. 저장소는 파일과 이력을 보는 곳이고, Pages 주소는 만들어진 웹 화면을 보는 곳입니다.</dd>
+  <dt>GitHub Pages</dt><dd>저장소의 HTML 파일을 브라우저로 볼 수 있는 웹 주소로 게시합니다. 이 가이드도 Pages로 열립니다. 저장소는 파일과 이력을 보는 곳이고, Pages 주소는 만들어진 웹 화면을 보는 곳입니다. 연습 저장소는 비공개로 두고, GitHub Free에서 Pages를 쓰려면 공개할 파일을 별도 공개 저장소에 올리세요. <a href="#web">웹 장에서 공개 범위와 배포 방식 보기</a></dd>
 </dl>
 <h2>첫 실습은 브라우저에서</h2>
 <ol><li>GitHub에 내 계정으로 로그인하고 New repository를 누릅니다.</li><li>연습 이름을 적고 Private을 선택한 뒤 README를 추가합니다. README는 프로젝트를 열었을 때 먼저 보이는 소개 파일입니다.</li><li>README의 연필 버튼으로 한 줄을 바꾸고 커밋 메시지를 적습니다. 변경 이력에서 새 커밋을 확인합니다.</li></ol>
@@ -283,23 +283,38 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 </article>
 <article id="web" aria-labelledby="title-web">
   <div class="eyebrow">09 / 11 · 웹 프런트·백엔드</div>
-  <h1 id="title-web" tabindex="-1">웹 화면 뒤에서 무슨 일이 일어날까</h1>
-  <p class="lead">웹 프로젝트를 만든다면 화면을 먼저 열고, 데이터가 필요해질 때 API를 붙여 보세요.</p>
+  <h1 id="title-web" tabindex="-1">내 웹사이트는 어디서 돌릴까?</h1>
+  <p class="lead">GeniusTrading은 NAS에서 화면과 서버를 함께 운영합니다. 지금 읽는 가이드는 GitHub Pages에서 파일을 제공받습니다. 사이트에서 하려는 일에 따라 운영 방식이 달라집니다.</p>
   <div class="cards concepts" style="--columns:3"><div><h2>프런트엔드</h2><p>브라우저에서 사용자가 보고 클릭하는 화면</p></div><div><h2>백엔드·API</h2><p>화면의 요청을 받아 결과를 돌려주는 서버와 요청 규칙</p></div><div><h2>데이터 저장소</h2><p>페이지를 닫거나 서비스를 재시작한 뒤에도 남아야 할 정보</p></div></div>
   <div class="prose">
-    <h2>작게 시작하기</h2><p>지금 보고 있는 가이드처럼 내용을 읽는 사이트는 HTML·CSS·JavaScript 파일만으로 만들 수 있습니다. 로그인, 여러 기기 사이의 데이터 동기화, 비공개 데이터 조회가 필요해지면 백엔드를 붙일 이유가 생깁니다.</p>
-<p><b>HTML</b>은 제목·문단·버튼 같은 화면의 내용과 구조, <b>CSS</b>는 글자 크기와 색·배치, <b>JavaScript</b>는 버튼을 눌렀을 때 페이지를 넘기는 동작을 맡습니다. 예를 들어 친구가 장보기 목록을 휴대폰과 PC에 함께 보이게 만들고 싶다면 화면이 서버의 API에 목록을 요청하고, 서버는 저장소에서 그 내용을 찾아서 돌려줍니다.</p>
-<h2>프런트와 백엔드를 Docker로 실행할 때</h2><p>Compose에서 프런트와 백엔드를 서비스 두 개로 나눌 수 있습니다. 브라우저는 웹 주소로 접속하고, 프런트 쪽 <b>리버스 프록시</b>가 브라우저의 <code>/api/</code> 요청을 Docker 내부의 백엔드 서비스로 넘깁니다. 프록시가 받는 웹 포트와 Docker 내부에서 백엔드가 듣는 포트는 서로 다른 위치의 설정입니다.</p>
-<p class="route"><span>브라우저</span> → <span>프런트 · 프록시</span> → <span>백엔드 API</span> → <span>데이터</span></p>
-<p class="sources"><a href="https://docs.docker.com/compose/how-tos/networking/">Compose 서비스 간 네트워크</a></p>
+    <h2>GeniusTrading처럼 서버가 일해야 하는 앱</h2>
+    <p>GeniusTrading은 NAS에서 <b>프런트엔드와 백엔드를 각각 Docker 컨테이너로 실행</b>하고, <b>Tailscale 웹 주소</b>로 접속하는 실제 사례입니다. 예를 들어 데이터 대시보드에서 새로고침을 누르면 화면은 API에 요청을 보내고, 백엔드는 서버 쪽에서 데이터를 읽거나 계산해 결과를 돌려줍니다. 이 예시는 역할을 보여주기 위한 것이며 GeniusTrading의 실제 API·저장 구조는 확인하지 않았습니다.</p>
+    <ul>
+      <li><b>공통 데이터.</b> 휴대폰과 PC에서 같은 기록을 보려면 서버에서 데이터를 관리할 수 있습니다.</li>
+      <li><b>로그인과 권한.</b> 사람마다 볼 수 있는 데이터가 다르면 백엔드에서 요청마다 로그인과 접근 권한을 확인합니다.</li>
+      <li><b>서버가 맡을 계산과 비밀값.</b> 외부 API 호출에 필요한 비밀 키는 서버에 보관하고, 화면에는 필요한 결과만 보냅니다. 브라우저에 전달되는 JavaScript는 방문자가 열어볼 수 있습니다. 주기적 데이터 수집 같은 일은 브라우저가 닫혀 있어도 서버가 수행할 수 있습니다.</li>
+    </ul>
+    <h2>Docker를 둘로 나누면 편한 이유</h2>
+    <p>화면 변경과 API 변경을 따로 배포하고, 장애가 나면 어느 서비스의 로그를 볼지 좁힐 수 있습니다. Compose에서는 두 서비스가 같은 내부 네트워크에서 이름으로 통신합니다. 예를 들어 브라우저가 보낸 <code>/api/</code> 요청을 웹 입구의 <b>리버스 프록시</b>가 Docker 내부 백엔드로 전달하면, 백엔드 포트를 별도로 공개할 필요가 줄어듭니다. 아래는 그런 구성을 새로 만들 때의 예시입니다.</p>
+    <p class="route"><span>브라우저</span> → <span>Tailscale 웹 주소</span> → <span>프런트 · 프록시</span> → <span>내부 백엔드 API</span></p>
+    <p><b>DDNS</b>는 바뀔 수 있는 IP 주소에 계속 쓸 수 있는 이름을 연결하는 방식입니다. Tailscale의 <b>MagicDNS</b>는 내 Tailscale 네트워크에서 숫자 IP 대신 기기 이름으로 찾아가게 합니다. <code>.ts.net</code> 같은 HTTPS 주소의 접속 범위는 설정에 따라 달라집니다. <b>Serve</b>는 정책상 허용된 Tailscale 네트워크 접속자에게, <b>Funnel</b>은 인터넷 방문자에게 서비스를 엽니다. GeniusTrading에 어느 방식이 적용돼 있는지는 확인하지 않았습니다.</p>
+    <p class="sources"><a href="https://docs.docker.com/compose/how-tos/networking/">Compose 네트워크</a><a href="https://tailscale.com/docs/features/magicdns">MagicDNS</a><a href="https://tailscale.com/docs/use-cases/application-testing/share-local-dev-server-with-team">Tailscale Serve</a><a href="https://tailscale.com/docs/features/tailscale-funnel">Tailscale Funnel</a></p>
+    <h2>안내서처럼 파일만 보내면 되는 사이트</h2>
+    <p>이 가이드의 글과 구조는 <b>HTML</b>, 색과 배치는 <b>CSS</b>, 챕터 이동과 체크 동작은 <b>JavaScript</b>로 만듭니다. GitHub Pages는 이 파일들을 방문자 브라우저에 전달하고, 체크 상태는 각자의 브라우저에 저장됩니다. 이렇게 문서, 소개 페이지, 포트폴리오처럼 공개 파일들로 완성되는 사이트는 Pages에 올리면 편합니다. NAS를 계속 켜두거나 Docker 웹 서버, 포트, Tailscale 접속을 관리할 일 없이 링크 하나로 공유할 수 있습니다.</p>
+    <p class="route"><span>GitHub에 파일 올리기</span> → <span>Pages가 게시</span> → <span>친구가 브라우저에서 열기</span></p>
+    <p>Pages는 <b>정적 호스팅</b>입니다. 브라우저에서 실행되는 JavaScript는 지원하지만 Python 서버, 데이터베이스, 예약 작업을 Pages에서 실행할 수는 없습니다. Pages 화면에 API가 필요하면 그 서버는 별도 환경에서 운영합니다.</p>
+    <h2>무료 Pages를 쓸 때는 공개용 저장소로</h2>
+    <p><b>GitHub Free에서는 Pages 소스 저장소가 Public이어야 합니다.</b> 여기서 Free나 Pro는 GitHub 요금제를 뜻합니다. Public이면 사이트뿐 아니라 저장소의 소스와 Git 이력도 누구나 볼 수 있습니다. 비공개 연습 저장소는 그대로 두고, 배포할 파일만 새 공개 저장소에 넣는 방법이 간단합니다. GitHub Pro·Team 등은 Private 저장소에서 Pages를 쓸 수 있는 경우가 있지만, 저장소를 비공개로 해도 게시한 사이트는 공개될 수 있습니다. 저장소 공개 범위와 사이트 방문 권한은 따로 확인하세요.</p>
+    <p>이 가이드처럼 파일 한 개를 게시하려면 공개용 저장소에 <code>index.html</code>을 넣고 <b>Settings → Pages</b>에서 게시할 브랜치와 폴더를 선택합니다. 예를 들어 <code>main</code>의 루트에 파일을 넣었다면 <code>main</code>과 <code>/(root)</code>를 고르면 됩니다. 배포가 끝나면 표시된 웹 주소를 친구에게 보내세요.</p>
+    <p class="sources"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages 기능과 요금제</a><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">저장소 공개 여부와 Pages 만들기</a></p>
 
   </div>
   <section class="prompt" aria-labelledby="ask-web">
     <div class="prompt-head"><h2 id="ask-web">AI에게 이렇게 요청하세요</h2><button class="prompt-copy" type="button" hidden>요청 복사</button></div>
-    <pre class="prompt-text" tabindex="0">브라우저에서 “안녕”을 표시하는 연습 웹부터 만들고 싶어. 먼저 정적 화면을 NAS 밖에 공개하지 않고 열어보게 해 줘. 그다음 화면이 /api/hello에서 메시지를 읽는 작은 예로 프런트와 백엔드의 역할을 설명해 줘. Docker Compose 예시를 제시한다면 백엔드 포트는 외부에 게시하지 말고, 요청을 어디서 확인할지 알려줘.</pre>
+    <pre class="prompt-text" tabindex="0">만들고 싶은 웹은 [기능]이고, 볼 사람은 [누구]야. 로그인, 여러 기기에서 공유하는 데이터, 서버에서만 써야 하는 비밀 키나 자동 작업이 필요한지부터 물어봐 줘. 파일만으로 충분하면 HTML을 내 브라우저에서 먼저 열어 보고, GitHub Free에서 공개용 파일만 담은 별도 Public 저장소로 Pages에 게시하는 순서를 안내해 줘. 내 연습 저장소의 공개 범위는 바꾸지 마. 서버가 필요하면 GeniusTrading 사례처럼 NAS에서 프런트와 백엔드를 Docker로 분리하는 예를 그려 줘. /api/hello로 둘의 통신을 먼저 시험하고, Tailscale로 공유할 때 접속할 사람과 공개 범위부터 확인해 줘. 실제 게시와 공개는 내가 확인한 뒤 진행해 줘.</pre>
     <p class="prompt-status" role="status"></p>
   </section>
-  <aside class="done"><b>여기까지 됐으면 다음으로</b><p>브라우저에서 화면을 열고, API 요청에 응답하는 서비스가 무엇인지 설명할 수 있어요.</p></aside>
+  <aside class="done"><b>여기까지 됐으면 다음으로</b><p>내 웹사이트가 파일만으로 되는지, 서버가 필요한지, 링크를 누구에게 열어줄지 설명할 수 있어요.</p></aside>
   <div class="pager"><a href="#mobile">← 모바일·Tailscale·SSH</a><a class="next" href="#unity">Unity 개발 →</a></div>
 </article>
 <article id="unity" aria-labelledby="title-unity">

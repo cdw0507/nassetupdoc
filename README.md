@@ -9,3 +9,5 @@ NAS를 처음 쓰는 사람이 DS925neo+에서 DS920+ 사용자의 cx 개발 흐
 2장은 기존 DS920+의 확인된 구성과 DS925neo+용 AI 설정 요청문을 담고 있습니다. 4장에서 Codex로 첫 작업을 하고, 반복 작업을 cx와 `AGENTS.md`로 정리합니다.
 
 5장에서는 반복 승인 원인을 구분하고, 6장에서는 GitHub 계정으로 비공개 연습 저장소를 만들고 커밋을 확인하는 방법을 소개합니다. Docker, 모바일 접속, 웹, Unity는 필요할 때 추가할 수 있습니다.
+
+9장에서는 GeniusTrading의 NAS·Docker·Tailscale 구성과 이 문서의 GitHub Pages 배포를 비교하고, GitHub Free의 공개 저장소 조건을 설명합니다.
