@@ -11,3 +11,5 @@ NAS를 처음 쓰는 사람이 DS925neo+에서 DS920+ 사용자의 cx 개발 흐
 5장에서는 반복 승인 원인을 구분하고, 6장에서는 GitHub 계정으로 비공개 연습 저장소를 만들고 커밋을 확인하는 방법을 소개합니다. Docker, 모바일 접속, 웹, Unity는 필요할 때 추가할 수 있습니다.
 
 8장은 Codex Docker Upgrade 메뉴가 필요한 이유와 후보 이미지 검증 흐름을 설명합니다. 10장에서는 GeniusTrading의 Next.js·FastAPI·Tailscale Funnel 구성과 이 문서의 GitHub Pages 배포를 비교합니다.
+
+11장은 Unity 프로젝트를 NAS에서 빌드하고 GitHub Release의 APK를 휴대폰에 설치해 확인하는 흐름을 다룹니다. 10분 자동 릴리스 기준과 README, 커밋·푸시, APK 첨부 절차를 정리했습니다.
