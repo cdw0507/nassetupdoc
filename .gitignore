@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+*.pem
+*.keystore
+*.jks
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+dist/
