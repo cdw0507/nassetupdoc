@@ -71,7 +71,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 <header class="sidebar">
 <a class="brand" href="#map"><span class="mark" aria-hidden="true">&gt;_</span><span>홈랩 필드 가이드<small>SYNOLOGY NAS × CX</small></span></a>
 <p class="index">CHAPTERS</p>
-<nav aria-label="챕터"><a href="#map"><span>01</span>시작하기</a><a href="#setup"><span>02</span>실제 cx 환경</a><a href="#nas"><span>03</span>NAS와 DSM</a><a href="#codex"><span>04</span>Codex·cx·작업 규칙</a><a href="#permissions"><span>05</span>권한 요청 줄이기</a><a href="#git-python"><span>06</span>터미널·Git·Python</a><a href="#docker"><span>07</span>Docker·Compose</a><a href="#upgrade"><span>08</span>Codex Docker Upgrade</a><a href="#mobile"><span>09</span>모바일·Tailscale·SSH</a><a href="#telegram"><span>10</span>Telegram 알림</a><a href="#web"><span>11</span>웹 프런트·백엔드</a><a href="#unity"><span>12</span>Unity 개발</a><a href="#check"><span>13</span>최종 체크·오류 질문</a></nav>
+<nav aria-label="챕터"><a href="#map"><span>01</span>시작하기</a><a href="#setup"><span>02</span>실제 cx 환경</a><a href="#nas"><span>03</span>NAS와 DSM</a><a href="#codex"><span>04</span>AI 도구·cx·작업 규칙</a><a href="#permissions"><span>05</span>권한 요청 줄이기</a><a href="#git-python"><span>06</span>터미널·Git·Python</a><a href="#docker"><span>07</span>Docker·Compose</a><a href="#upgrade"><span>08</span>Codex Docker Upgrade</a><a href="#mobile"><span>09</span>모바일·Tailscale·SSH</a><a href="#telegram"><span>10</span>Telegram 알림</a><a href="#web"><span>11</span>웹 프런트·백엔드</a><a href="#unity"><span>12</span>Unity 개발</a><a href="#check"><span>13</span>최종 체크·오류 질문</a></nav>
 </header>
 <main>
 <div class="top"><span id="progress">DS920+ → DS925neo+</span><button type="button" id="share" hidden>챕터 링크 복사</button></div>
@@ -84,7 +84,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
     <h2>처음이라면 이것부터 준비하세요</h2>
     <ol>
       <li><b>NAS와 PC를 집 네트워크에 연결합니다.</b> 새 NAS에 드라이브를 장착하고 공유기에 연결한 뒤, 같은 집 네트워크의 PC 브라우저에서 NAS 설치 화면을 찾습니다. 안내에 따라 DSM을 설치하고 관리자 계정을 만듭니다. 쓰던 드라이브에 자료가 있다면 초기화 전에 백업하세요. <a href="https://find.synology.com/">Synology Web Assistant 열기</a></li>
-      <li><b>ChatGPT에 내 계정으로 로그인합니다.</b> 아래 요청문을 붙여 넣을 곳입니다. NAS에 직접 작업할 수 있는 Codex를 아직 연결하지 않았다면, 첫 접속과 설치부터 안내받을 수 있습니다. 친구의 ChatGPT 요금제나 계정을 그대로 쓸 필요는 없습니다.</li>
+      <li><b>ChatGPT나 Claude 중 쓰는 쪽에 내 계정으로 로그인합니다.</b> 아래 요청문을 붙여 넣을 곳입니다. 하나만 있어도 됩니다. ChatGPT 계정은 NAS에서 Codex로, Claude 계정은 Claude Code로 이어집니다. Claude Code는 무료 Claude 요금제에 포함되지 않으니 <a href="#codex">4장에서 두 도구의 차이</a>를 먼저 확인하세요. NAS에 아직 연결하지 않았다면 첫 접속과 설치부터 안내받을 수 있습니다.</li>
       <li><b>GitHub는 직접 가입합니다.</b> 브라우저에서 무료 계정을 만들고 가입 이메일을 인증합니다. GitHub는 프로젝트를 인터넷에 보관하고 푸시하거나 Pages로 공유할 때 씁니다. 계정이 아직 없어도 NAS에 로컬 프로젝트를 만들 수 있습니다. <a href="https://github.com/signup">GitHub 가입하기</a></li>
     </ol>
     <p><b>Git과 cx는 미리 설치할 필요가 없습니다.</b> Git은 회원가입 없이 로컬 변경 이력을 남기는 프로그램입니다. 아래 요청에 Container Manager, 개발 컨테이너의 Git 설치, 새 <code>cx</code> 만들기가 들어 있습니다. Tailscale과 Termius는 모바일 원격 접속을 할 때, Telegram 계정과 봇은 <a href="#telegram">휴대폰으로 작업 알림</a>을 받을 때, Unity 계정과 빌드 도구는 게임을 만들 때 준비하면 됩니다.</p>
@@ -92,7 +92,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   </div>
   <section class="prompt" aria-labelledby="ask-map">
     <div class="prompt-head"><h2 id="ask-map">cx 전체 설정 요청</h2><button class="prompt-copy" type="button" hidden>전체 요청 복사</button></div>
-    <p class="setup-intro">한 번 복사해 ChatGPT에 붙여 넣으세요. 이미 NAS의 작업 환경에 연결한 Codex가 있다면 거기에 붙여 넣어도 됩니다. 지금 만들 것을 정할 필요는 없습니다. 아래 네 가지 메뉴가 모두 포함되어 있습니다.</p>
+    <p class="setup-intro">한 번 복사해 ChatGPT나 Claude에 붙여 넣으세요. 이미 NAS의 작업 환경에 연결한 Codex나 Claude Code가 있다면 거기에 붙여 넣어도 됩니다. 지금 만들 것을 정할 필요는 없습니다. 아래 네 가지 메뉴가 모두 포함되어 있습니다.</p>
     <details class="setup-details"><summary>복사할 요청문 전체 보기</summary>
       <pre class="prompt-text" tabindex="0">내 새 Synology DS925neo+에 DS920+ 사용자의 방식을 바탕으로 cx 개발 환경을 처음부터 구성해 줘. 내 NAS에는 아직 cx나 개발용 Git이 없고 GitHub 계정과 연결도 준비되지 않았을 수 있어. 아래 설정과 네 가지 메뉴를 한 번에 준비한 뒤, 소개 페이지 예제로 확인해 줘. 만들 프로젝트나 기술을 먼저 고르라고 묻지 마.
 
@@ -102,12 +102,12 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 - GitHub 계정이 없다면 브라우저에서 github.com/signup을 열어 계정을 만들고 이메일을 인증하는 방법만 알려줘. 가입과 로그인은 내가 직접 할게. 그동안 로컬 Git과 소개 페이지를 먼저 준비하고, 인증이 끝난 뒤 GitHub에 연결해 줘. 저장소는 처음에 Private을 기본으로 하고, Pages용 공개 저장소는 내가 공유를 원할 때 따로 만들게 해 줘.
 
 공통 개발 환경과 cx
-- DSM의 Container Manager와 Docker Compose로 x86-64 Linux 개발 환경을 준비해. Bash·Git·Node.js·공식 Codex CLI를 개발 이미지에 두고 Python은 프로젝트별 가상 환경을 쓸 수 있게 해. 원래 환경의 개별 버전보다 새 장비에서 호환되고 지원되는 조합을 우선하고 실제 설치 버전을 기록해.
-- NAS의 개발 공유 폴더에 projects와 비공개 codex-home을 두고, 개발 컨테이너의 /workspace와 개발 계정 홈으로 각각 마운트해. 실제 호스트 경로와 UID/GID는 NAS에서 확인해. 프로젝트와 Codex 설정·세션이 컨테이너 재생성 후에도 남는지 확인해. Codex와 GitHub는 내 계정으로 로그인하게 해. 기존 환경의 ChatGPT Pro 100은 참고 정보이며 내 계정 요금은 바꾸지 마.
-- cx 실행기를 새로 만들어 줘. cx n에서 새 프로젝트를 만들고, 나중에 이미 만든 프로젝트를 목록에서 골라 같은 작업 폴더에서 Codex를 다시 열 수 있게 해. 각 프로젝트에 Git, README.md, AGENTS.md를 준비해. 폴더 이름이 꼭 필요할 때만 기술 용어 없이 알려줘.
+- DSM의 Container Manager와 Docker Compose로 x86-64 Linux 개발 환경을 준비해. Bash·Git·Node.js를 개발 이미지에 두고, AI 도구는 공식 Codex CLI와 Claude Code를 모두 쓸 수 있게 준비해. 내가 계정이 있는 쪽만 먼저 설치하고 로그인해도 돼. Codex는 개발 이미지에, Claude Code는 개발 홈의 사용자 전용 경로에 설치하고 Python은 프로젝트별 가상 환경을 쓸 수 있게 해. 원래 환경의 개별 버전보다 새 장비에서 호환되고 지원되는 조합을 우선하고 실제 설치 버전을 기록해.
+- NAS의 개발 공유 폴더에 projects와 비공개 dev-home을 두고, 개발 컨테이너의 /workspace와 개발 계정 홈으로 각각 마운트해. 실제 호스트 경로와 UID/GID는 NAS에서 확인해. 프로젝트와 개발 홈의 .codex, .claude, .claude.json에 있는 설정·세션이 컨테이너 재생성 후에도 남는지 확인해. Codex는 내 ChatGPT 계정, Claude Code는 내 Claude 계정, GitHub는 내 GitHub 계정으로 각각 직접 로그인하게 해. 기존 환경의 요금제는 참고 정보이며 내 계정 요금은 바꾸지 마.
+- cx 실행기를 새로 만들어 줘. cx n에서 새 프로젝트를 만들고, 나중에 이미 만든 프로젝트를 목록에서 골라 같은 작업 폴더에서 다시 열 수 있게 해. 프로젝트를 열 때 Codex와 Claude Code 중 하나를 고를 수 있게 하고, 설치나 로그인이 안 된 도구는 그렇게 표시해. 어느 쪽으로 열어도 작업 폴더, 마운트, 사용자 ID가 같아야 해. 각 프로젝트에 Git, README.md, AGENTS.md를 준비해. 규칙은 AGENTS.md 한 곳에만 적고 두 도구가 실제로 읽는지 확인해. CLAUDE.md가 꼭 필요하면 규칙을 복사하지 말고 @AGENTS.md 한 줄로 불러오게 해. 폴더 이름이 꼭 필요할 때만 기술 용어 없이 알려줘.
 - cx n 메뉴에는 ① 소개 페이지(HTML·CSS·JavaScript, 공개 배포는 별도 Public 저장소의 GitHub Pages), ② 파일 정리 도구(Python으로 샘플 파일 목록을 CSV로 출력), ③ 공유 장보기 웹 앱(Next.js 프런트와 FastAPI 백엔드 컨테이너, NAS에 SQLite 보관), ④ Unity Android 게임(Unity C#과 실제 기기 확인용 APK)을 모두 넣어. 각 항목에 만들어지는 결과와 여는 방법을 한 줄씩 보여줘. 처음에는 소개 페이지 샘플만 만들고 브라우저에서 열 수 있는지 확인해. 웹 앱과 Unity의 실제 배포나 큰 도구 설치는 해당 선택을 처음 사용할 때 진행해.
-- 승인 창을 줄이기 위해 Codex는 지원된다면 workspace-write, on-request, auto_review를 사용하고, 평소 파일 읽기·수정·로컬 테스트는 작업 폴더 안에서 진행해. 반복 승인 원인은 Codex 정책, NAS 파일 권한, 서비스 로그인, 격리 오류로 구분해. 필요한 경로와 권한만 주고 시스템 전체나 Docker 소켓을 개발 컨테이너에 일괄 연결하지 마.
-- cx의 상태 확인, 백업, Codex Docker Upgrade 메뉴를 준비해. 업그레이드는 현재 작업·이미지·마운트를 확인하고 개발 홈을 비공개로 백업한 뒤, 원하는 Codex 버전을 넣은 후보 이미지를 별도 임시 홈에서 시험해. 기존 인증 정보는 후보에 복사하지 마. 버전, 파일 쓰기, 격리가 통과하면 현재 작업 종료와 되돌릴 방법을 확인한 후 개발 서비스만 교체해.
+- 승인 창을 줄이기 위해 Codex는 지원된다면 workspace-write, on-request, auto_review를 사용하고, Claude Code는 auto 또는 acceptEdits 권한 모드를 사용해. Claude Code의 bypassPermissions는 기본값으로 쓰지 마. 평소 파일 읽기·수정·로컬 테스트는 작업 폴더 안에서 진행해. 반복 승인 원인은 AI 도구의 권한 설정, NAS 파일 권한, 서비스 로그인, 격리 오류로 구분해. 필요한 경로와 권한만 주고 시스템 전체나 Docker 소켓을 개발 컨테이너에 일괄 연결하지 마.
+- cx의 상태 확인, 백업, Codex Docker Upgrade 메뉴를 준비해. 업그레이드는 현재 작업·이미지·마운트를 확인하고 개발 홈을 비공개로 백업한 뒤, 원하는 Codex 버전을 넣은 후보 이미지를 별도 임시 홈에서 시험해. 기존 인증 정보는 후보에 복사하지 마. 버전, 파일 쓰기, 격리가 통과하면 현재 작업 종료와 되돌릴 방법을 확인한 후 개발 서비스만 교체해. 개발 홈에 설치한 Claude Code는 이미지 교체와 별도로 버전을 확인하고 갱신하게 해.
 - 모바일은 Synology Tailscale 패키지와 Termius로 NAS에 SSH 접속해 같은 cx 프로젝트를 열도록 준비해. 우선은 내 Tailscale 네트워크 안에서만 연결하고 인터넷 공개나 공유기 포트 변경은 자동으로 하지 마. 웹은 정적 페이지에는 GitHub Pages, 서버가 필요한 앱에는 NAS의 프런트·백엔드 Docker와 Tailscale을 써. 공개 범위는 기존 설정을 보존하고 새 공개가 필요할 때만 확인해. Unity는 NAS에서 프로젝트 지정 에디터·Android 도구·라이선스로 빌드하고 주로 휴대폰에서 APK로 확인해. WoL과 원격 PC는 현재 설정 대상에서 빼 줘.
 - Telegram은 선택 기능으로 준비해. GeniusTrading의 운영 봇은 그대로 두고, cx의 빌드 실패와 릴리스 완료를 알려주는 공통 발송 도구를 하나 설계해. cx n의 새 프로젝트는 기본 꺼짐이며 프로젝트별로 알림을 켤 수 있게 해. 내가 사용하기로 하면 공식 Telegram 앱 가입, @BotFather에서 /newbot, 내 봇 채팅에서 시작 버튼 누르기, 내 채팅 ID 연결을 한 번에 안내해. 토큰과 채팅 ID는 비공개 설정에 두고 채팅·Git·Docker 이미지·실행 로그에 넣지 마. 연결 전에는 로컬 모의 전송으로 검증하고, 실제 테스트 알림은 수신 대화를 내가 확인하고 요청한 뒤 한 건만 보내 줘. 알림 실패는 빌드와 릴리스 결과와 별도로 기록해.
 
@@ -117,7 +117,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 - Unity Android 프로젝트라면 위의 공통 작업에 더해 실제 게임 씬, 패키지 ID, 버전 코드와 해당 게임의 배포 서명을 확인한 설치용 APK를 빌드해. 빌드한 정확한 커밋에 태그를 붙이고 GitHub Release에 APK와 변경 내역을 올려. APK는 커밋하지 말고 README에 다운로드 링크를 적어. 게시한 APK를 다시 내려받아 SHA-256을 대조하고, 내가 휴대폰에서 확인할 항목을 정리해. 빌드나 서명에 문제가 있으면 테스트 APK로 대체하지 말고 차단된 이유를 알려줘.
 
 마무리
-- cx n의 네 가지 항목이 보이는지, 기본 소개 페이지가 열리는지, 기존 프로젝트를 다시 열 수 있는지와 프로젝트·개발 홈이 유지되는지를 확인해 줘. 완료하면 내가 다음부터 쓸 명령과 접속 위치를 짧은 한국어 안내로 남기고, 실제 확인한 결과와 아직 계정·기기 접근이 필요한 것만 구분해서 보고해 줘.</pre>
+- cx n의 네 가지 항목이 보이는지, 기본 소개 페이지가 열리는지, 기존 프로젝트를 내가 로그인한 AI 도구로 다시 열 수 있는지와 프로젝트·개발 홈이 유지되는지를 확인해 줘. 완료하면 내가 다음부터 쓸 명령과 접속 위치를 짧은 한국어 안내로 남기고, 실제 확인한 결과와 아직 계정·기기 접근이 필요한 것만 구분해서 보고해 줘.</pre>
     </details>
     <p class="prompt-status" role="status"></p>
   </section>
@@ -149,27 +149,28 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 <article id="setup" aria-labelledby="title-setup">
   <div class="eyebrow">02 / 13 · 실제 cx 환경</div>
   <h1 id="title-setup" tabindex="-1">DS920+에서 실제로 쓰는 구성</h1>
-  <p class="lead">2026년 12월 24일에 확인한 DS920+ 개발 환경입니다. 이 구성으로 설치하려면 <a href="#map">첫 화면의 전체 요청</a>을 한 번만 복사하세요. DS925neo+의 경로와 계정은 설치할 때 AI와 함께 확인하면 됩니다.</p>
+  <p class="lead">2026년 12월 24일에 확인하고, 25일에 Claude Code 구성을 추가로 확인한 DS920+ 개발 환경입니다. 이 구성으로 설치하려면 <a href="#map">첫 화면의 전체 요청</a>을 한 번만 복사하세요. DS925neo+의 경로와 계정은 설치할 때 AI와 함께 확인하면 됩니다.</p>
   <div class="cards concepts" style="--columns:3">
     <div><h2>NAS와 DSM</h2><p>저장 공간, 계정, 패키지, 컨테이너를 관리하는 바깥 환경</p></div>
-    <div><h2>개발 컨테이너</h2><p>Bash, Git, Node.js, Codex와 프로젝트별 도구가 실행되는 안쪽 환경</p></div>
+    <div><h2>개발 컨테이너</h2><p>Bash, Git, Node.js, Codex, Claude Code와 프로젝트별 도구가 실행되는 안쪽 환경</p></div>
     <div><h2>NAS에 남는 폴더</h2><p>프로젝트 파일과 개발 계정의 설정을 보관. 컨테이너를 바꿔도 유지</p></div>
   </div>
   <div class="prose">
     <h2>현재 구성표</h2>
     <dl class="inventory">
-      <dt>NAS와 Docker</dt><dd>기존 장비는 Synology DS920+입니다. 점검한 Codex 작업 환경은 x86-64 Linux 컨테이너입니다. 개발 계정의 홈과 NAS 프로젝트 작업본이 각각 마운트되어 있습니다. 홈에는 도구, Codex 설정과 로그인 상태를 보존하고, 프로젝트 작업본은 별도 경로에서 관리합니다.</dd>
-      <dt>셸과 개발 도구</dt><dd>개발 컨테이너에서 Bash 5.2.15, Git 2.39.5, Node.js 24.24.0, Codex CLI 0.180.0을 확인했습니다. 별도 Python 실행 도구 <code>td-python</code>은 Python 3.11.2였습니다. 프로젝트별 Python 가상 환경을 둘 수 있도록 홈 아래에 전용 위치도 잡혀 있습니다. 이 버전 목록은 조사 시점의 기록입니다. 설치할 때는 서로 호환되는 지원 버전을 고르면 됩니다.</dd>
+      <dt>NAS와 Docker</dt><dd>기존 장비는 Synology DS920+입니다. 점검한 작업 환경은 x86-64 Linux 컨테이너입니다. 개발 계정의 홈과 NAS 프로젝트 작업본이 각각 마운트되어 있습니다. 홈에는 도구, Codex와 Claude Code의 설정과 로그인 상태를 보존하고, 프로젝트 작업본은 별도 경로에서 관리합니다.</dd>
+      <dt>셸과 개발 도구</dt><dd>개발 컨테이너에서 Bash 5.2.15, Git 2.39.5, Node.js 24.24.0, Codex CLI 0.180.0, Claude Code 2.1.358을 확인했습니다. 별도 Python 실행 도구 <code>td-python</code>은 Python 3.11.2였습니다. 프로젝트별 Python 가상 환경을 둘 수 있도록 홈 아래에 전용 위치도 잡혀 있습니다. 이 버전 목록은 조사 시점의 기록입니다. 설치할 때는 서로 호환되는 지원 버전을 고르면 됩니다.</dd>
       <dt>cx와 실행 도구</dt><dd><code>cx n</code>은 새 프로젝트를 시작하는 기능이고, <a href="#upgrade">Codex Docker Upgrade</a>는 Codex가 들어 있는 개발 환경을 관리하는 메뉴입니다. 이 컨테이너에서는 <code>cx</code> 본체가 PATH에 없었고 <code>cx-unity</code>, <code>cx-gemini</code> 보조 스크립트는 확인했습니다. 운영 문서에는 별도 프로젝트용 NAS 실행기 <code>tdc</code>, 대상 확인용 <code>tdcheck</code>, 세션 확인용 <code>tds</code>, 일회성 Compose 실행과 tmux 재접속 흐름이 있습니다. <code>codex-status</code>, <code>codex-backup</code>, <code>codex-update</code>는 상태 확인, 백업, 업데이트 후보 검증용 도구입니다.</dd>
+      <dt>Codex와 Claude Code</dt><dd>cx 프로젝트에서 이제 Claude Code도 쓸 수 있습니다. 이 가이드의 작업 폴더에서 Claude Code가 컨테이너의 시작 프로그램으로 실행되고, 시작할 때 프로젝트 루트의 <code>AGENTS.md</code>를 읽고 따르라는 지시를 함께 받는 것을 확인했습니다. Codex는 이미지의 <code>/usr/local/bin</code>에, Claude Code는 개발 홈의 <code>~/.local/bin</code>에 있습니다. 설정과 로그인 상태는 각각 <code>~/.codex</code>와 <code>~/.claude</code>에 따로 보관합니다. <a href="#codex">두 도구를 함께 쓰는 방법 보기</a></dd>
       <dt>승인 요청을 줄인 구성</dt><dd>Codex 사용자 설정에 <code>workspace-write</code>, <code>on-request</code>, <code>auto_review</code>가 있고, 별도 실행 규칙에 허용된 명령 패턴이 저장돼 있었습니다. 개발용 홈과 프로젝트 경로를 유지하고, 자주 쓰는 도구도 같은 작업 환경에 미리 둔 구조입니다. 저장된 규칙 전체를 복사할 필요는 없습니다. 연습 프로젝트에서 반복되는 동작을 확인한 뒤 필요한 범위만 설정합니다.</dd>
       <dt>계정, GitHub와 작업 규칙</dt><dd>ChatGPT Pro 100을 사용합니다. 이 가이드는 Git 로컬 커밋과 GitHub 원격 저장소를 거쳐 Pages에 게시되며 GitHub 연결과 <code>gh</code> 인증을 확인했습니다. 공통 지침에는 한국어로 작업, 시작 전 Git 상태 확인, 기존 변경 보존, 변경 확인과 테스트, 인수인계 기록, 비밀값 제외가 포함됩니다. <a href="#codex">공통 릴리스 규칙</a>에 따라 10분 이상 걸린 작업을 마치면 README를 갱신하고 커밋·푸시합니다.</dd>
       <dt>Unity와 선택 도구</dt><dd>NAS 개발 홈에 Unity Linux Editor 2022.3.62f3과 Android 빌드 도구를 설치한 기록과 에디터 파일이 있습니다. APK 빌드 보조 스크립트와 별도 Python·Blender 도구도 확인했습니다. 사용자는 주로 GitHub Release에 첨부된 APK를 휴대폰에 설치해 게임을 확인합니다. <a href="#unity">Unity 장</a>은 공통 릴리스에 APK를 추가하는 절차를 다룹니다. 새 장비에서는 Unity 라이선스와 Android 빌드 및 서명을 준비해야 합니다.</dd>
       <dt>모바일과 웹</dt><dd>휴대폰에서 Tailscale을 연결하고 Termius로 NAS에 SSH 접속합니다. 주식 종목을 살펴보는 <a href="https://genius.trout-goldeye.ts.net/" target="_blank" rel="noopener noreferrer">GeniusTrading</a>은 관련 Docker에서 Telegram을 사용하며, Synology의 Tailscale 패키지에 설정한 Funnel을 통해 NAS의 Next.js 프런트엔드로 연결됩니다. 프런트는 내부 Python·FastAPI 백엔드에 API 요청을 전달합니다. 배포 기록과 설정을 대조하고, Tailscale에 로그인하지 않은 환경에서 공개 화면과 API 상태 응답이 열리는 것도 확인했습니다. <a href="#web">웹 장</a>에서 GitHub Pages와 비교합니다.</dd>
     </dl>
     <h2>어떤 선택이든 같은 바탕에서 시작</h2>
-    <p><a href="#map">새 프로젝트 메뉴</a>에서 소개 페이지를 고르면 지금 구성으로 할 수 있는 가장 작은 결과물을 얻습니다. 공통 바탕은 DSM의 저장 폴더, 개발 컨테이너, Git, Codex와 작업 규칙입니다. 메뉴가 달라져도 이 바탕은 유지하고, 선택한 프로젝트에 필요한 도구만 추가합니다. NAS 호스트의 현재 이미지 태그와 cx 본체 설치본은 이 컨테이너에서 확인할 수 없었습니다.</p>
+    <p><a href="#map">새 프로젝트 메뉴</a>에서 소개 페이지를 고르면 지금 구성으로 할 수 있는 가장 작은 결과물을 얻습니다. 공통 바탕은 DSM의 저장 폴더, 개발 컨테이너, Git, AI 도구와 작업 규칙입니다. 메뉴가 달라져도 이 바탕은 유지하고, 선택한 프로젝트에 필요한 도구만 추가합니다. NAS 호스트의 현재 이미지 태그와 cx 본체 설치본은 이 컨테이너에서 확인할 수 없었습니다. 그래서 cx가 Codex와 Claude Code 중 하나를 고르는 화면이나 명령은 여기에 적지 않았습니다.</p>
     <h2>폴더 두 개로 재현하기</h2>
-    <p>예를 들어 NAS의 개발 공유 폴더 아래에 <code>projects</code>와 <code>codex-home</code>을 둡니다. 첫 번째는 개발 컨테이너의 <code>/workspace</code>에 연결하고, 두 번째는 개발 계정의 홈에 연결합니다. 이 이름들은 새 NAS용 예시입니다. 프로젝트는 Git으로 관리하고, <code>codex-home</code>은 개인 설정과 로그인 상태가 들어갈 수 있으므로 접근을 제한하고 백업도 비공개로 관리합니다. AI에게 두 폴더를 연결한 Compose 초안을 만든 뒤 각 경로의 파일이 재시작 후에도 남는지 시험해 달라고 요청하세요.</p>
+    <p>예를 들어 NAS의 개발 공유 폴더 아래에 <code>projects</code>와 <code>dev-home</code>을 둡니다. 첫 번째는 개발 컨테이너의 <code>/workspace</code>에 연결하고, 두 번째는 개발 계정의 홈에 연결합니다. 이 이름들은 새 NAS용 예시입니다. 프로젝트는 Git으로 관리하고, <code>dev-home</code>은 개인 설정과 로그인 상태가 들어갈 수 있으므로 접근을 제한하고 백업도 비공개로 관리합니다. AI에게 두 폴더를 연결한 Compose 초안을 만든 뒤 각 경로의 파일이 재시작 후에도 남는지 시험해 달라고 요청하세요.</p>
   </div>
   <aside class="done"><b>여기까지 됐으면 다음으로</b><p>내 NAS에서 cx를 실행할 위치와 프로젝트 폴더가 어디인지 확인했어요.</p></aside>
   <div class="pager"><a href="#map">← 시작하기</a><a class="next" href="#nas">NAS와 DSM →</a></div>
@@ -187,24 +188,34 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 
   </div>
   <aside class="done"><b>여기까지 됐으면 다음으로</b><p>DSM에 로그인해 연습 파일을 열고, 다른 파일을 건드리지 않고 다시 닫을 수 있어요.</p></aside>
-  <div class="pager"><a href="#setup">← 실제 cx 환경</a><a class="next" href="#codex">Codex·cx·작업 규칙 →</a></div>
+  <div class="pager"><a href="#setup">← 실제 cx 환경</a><a class="next" href="#codex">AI 도구·cx·작업 규칙 →</a></div>
 </article>
 <article id="codex" aria-labelledby="title-codex">
-  <div class="eyebrow">04 / 13 · Codex·cx·작업 규칙</div>
-  <h1 id="title-codex" tabindex="-1">먼저 Codex, 반복이 보이면 cx</h1>
-  <p class="lead">Codex는 프로젝트에서 일하는 AI 도구입니다. 이 가이드에서 cx는 친구가 Codex와 함께 만든 개인 작업 환경과 그 환경에서 쓰는 작업용 명령을 가리킵니다.</p>
-  <div class="cards concepts" style="--columns:3"><div><h2>Codex</h2><p>폴더 안의 코드를 읽고 수정하고 테스트</p></div><div><h2>cx</h2><p>프로젝트 열기처럼 반복되는 작업을 내 방식으로 묶기</p></div><div><h2>AGENTS.md</h2><p>프로젝트에서 Codex와 사람이 따라야 할 규칙 기록</p></div></div>
+  <div class="eyebrow">04 / 13 · AI 도구·cx·작업 규칙</div>
+  <h1 id="title-codex" tabindex="-1">Codex나 Claude Code로 시작하고, 반복은 cx로</h1>
+  <p class="lead">Codex와 Claude Code는 프로젝트 폴더에서 일하는 AI 도구입니다. 이 가이드에서 cx는 친구가 AI와 함께 만든 개인 작업 환경과 그 환경에서 쓰는 작업용 명령을 가리킵니다.</p>
+  <div class="cards concepts" style="--columns:2"><div><h2>Codex</h2><p>OpenAI의 도구. ChatGPT 계정으로 로그인해 코드를 읽고 수정하고 테스트</p></div><div><h2>Claude Code</h2><p>Anthropic의 도구. Claude 계정으로 로그인해 같은 폴더에서 같은 종류의 일을 처리</p></div><div><h2>cx</h2><p>프로젝트 열기처럼 반복되는 작업을 내 방식으로 묶기</p></div><div><h2>AGENTS.md</h2><p>프로젝트에서 AI 도구와 사람이 따라야 할 규칙 기록</p></div></div>
   <div class="prose">
-    <h2>Codex로 아주 작은 일부터</h2><p>PC에 연습 폴더를 만들고 공식 안내에 따라 Codex를 엽니다. 터미널에서 쓰는 버전은 <b>Codex CLI</b>입니다. 내 계정으로 로그인한 뒤 <code>README.md</code> 한 파일만 만들게 하고 결과를 확인해 보세요. 친구는 월 $100의 ChatGPT Pro 100을 쓰지만, 가이드의 작업 방식 자체에 그 요금제가 필요한 것은 아닙니다. 본인 플랜의 Codex 사용 가능 여부와 한도를 확인하세요. API 키를 쓰면 API 요금이 별도로 적용됩니다.</p>
-<h2>왜 cx n으로 시작하나요?</h2><p><a href="#map">새 프로젝트 메뉴</a>에서 결과물을 고르면, 실행기가 그 선택에 맞는 폴더와 기본 파일을 준비하고 Codex가 그 위치에서 작업하도록 연결할 수 있습니다. Git·README·<code>AGENTS.md</code>처럼 공통으로 필요한 파일과 규칙이 매번 같은 위치에 생기면, 다음 날 다시 열었을 때도 실행 순서가 익숙합니다. <a href="#setup">실제 cx 환경</a>에는 기존 도구와 권한 구성을 정리했습니다.</p>
+    <h2>둘 중 무엇을 쓰나요?</h2>
+<p><b>이미 쓰는 계정이 있는 쪽으로 시작하세요.</b> 하나만 있어도 이 가이드를 끝까지 따라올 수 있고, 다른 하나는 나중에 추가해도 됩니다. 프로젝트 파일, Git 이력과 <code>AGENTS.md</code>는 함께 쓰지만 아래 항목은 도구마다 따로입니다.</p>
+<dl class="inventory">
+  <dt>계정과 요금</dt><dd>Codex는 ChatGPT 계정, Claude Code는 Claude 계정으로 로그인합니다. 한쪽 구독으로 다른 쪽을 쓸 수는 없습니다. Claude Code는 Pro, Max 같은 유료 요금제나 Console 계정이 필요하며 무료 요금제에는 들어 있지 않습니다.</dd>
+  <dt>실행 명령</dt><dd>프로젝트 폴더에서 Codex는 <code>codex</code>, Claude Code는 <code>claude</code>로 엽니다. cx는 폴더와 컨테이너를 맞춘 뒤 도구를 열어 줍니다.</dd>
+  <dt>설정과 대화 기록</dt><dd>Codex는 <code>~/.codex</code>, Claude Code는 <code>~/.claude</code>와 <code>~/.claude.json</code>에 보관합니다. 한쪽에서 나눈 대화가 다른 쪽에 이어지지 않으므로, 도구를 바꿀 때는 진행 상황을 <code>docs/HANDOFF.md</code>에 남깁니다.</dd>
+  <dt>권한 설정</dt><dd>이름과 방식이 서로 다릅니다. <a href="#permissions">권한 장</a>에서 각각 확인합니다.</dd>
+</dl>
+<p>두 도구가 같은 폴더를 동시에 고치면 변경이 섞일 수 있습니다. 한쪽 작업을 끝내고 <code>git status -sb</code>로 확인한 다음 다른 쪽을 여세요.</p>
+<h2>아주 작은 일부터</h2><p>PC에 연습 폴더를 만들고 공식 안내에 따라 Codex나 Claude Code를 엽니다. 둘 다 터미널에서 쓸 수 있습니다. 내 계정으로 로그인한 뒤 <code>README.md</code> 한 파일만 만들게 하고 결과를 확인해 보세요. 친구는 월 $100의 ChatGPT Pro 100을 쓰지만, 가이드의 작업 방식 자체에 그 요금제가 필요한 것은 아닙니다. 본인 플랜에서 쓸 도구의 사용 가능 여부와 한도를 확인하세요. API 키를 쓰면 API 요금이 별도로 적용됩니다.</p>
+<h2>왜 cx n으로 시작하나요?</h2><p><a href="#map">새 프로젝트 메뉴</a>에서 결과물을 고르면, 실행기가 그 선택에 맞는 폴더와 기본 파일을 준비하고 AI 도구가 그 위치에서 작업하도록 연결할 수 있습니다. Git·README·<code>AGENTS.md</code>처럼 공통으로 필요한 파일과 규칙이 매번 같은 위치에 생기면, 다음 날 다시 열었을 때도 실행 순서가 익숙합니다. <a href="#setup">실제 cx 환경</a>에는 기존 도구와 권한 구성을 정리했습니다.</p>
 <h2>모든 cx 프로젝트에 적용하는 릴리스 규칙</h2>
-<p><code>AGENTS.md</code>는 Codex가 프로젝트에서 따르는 작업 안내입니다. 이 환경에는 한국어로 설명하기, 기존 변경을 보존하기, 검증과 남은 일을 기록하기, <b>완료 시점에 10분이 지났으면 릴리스하기</b>를 공통으로 둡니다. cx를 설치할 때 한 번 넣어 두면 프로젝트마다 다시 말할 필요가 없습니다.</p>
+<p><code>AGENTS.md</code>는 AI 도구가 프로젝트에서 따르는 작업 안내입니다. Codex가 읽고, Claude Code도 2.1.277부터는 <code>CLAUDE.md</code>가 없을 때 <code>AGENTS.md</code>를 직접 읽습니다. <code>CLAUDE.md</code>가 이미 있다면 그 안에 <code>@AGENTS.md</code> 한 줄을 넣어 같은 규칙을 불러오세요. 두 파일에 규칙을 따로 적으면 내용이 어긋나기 쉽습니다.</p>
+<p>이 환경에는 한국어로 설명하기, 기존 변경을 보존하기, 검증과 남은 일을 기록하기, <b>완료 시점에 10분이 지났으면 릴리스하기</b>를 공통으로 둡니다. cx를 설치할 때 한 번 넣어 두면 프로젝트마다 다시 말할 필요가 없습니다. <code>~/.codex/AGENTS.md</code>에 둔 사용자 공통 규칙은 Codex용입니다. Claude Code에도 적용할 규칙은 프로젝트의 <code>AGENTS.md</code>나 <code>~/.claude/CLAUDE.md</code>에 있어야 합니다.</p>
 <p><b>10분은 실제 작업 시작부터 수정과 검증을 끝낼 때까지</b> 잽니다. 배포할 변경이 있으면 마무리할 때 루트 README에 주요 작업 내역을 갱신하고, 검토한 변경을 Git으로 커밋한 다음 GitHub에 푸시합니다. 화면이 바뀌었다면 실제 이미지도 갱신합니다. 변경 없는 질문·리뷰는 제외하고, 명시적인 릴리스 요청이나 보류가 우선합니다. 10분이 되는 순간 작업을 중단하지 않습니다.</p>
 <p><b>Unity Android</b>라면 이 공통 절차를 수행한 뒤 같은 커밋을 기준으로 태그를 붙이고, 서명된 설치용 APK를 GitHub Release에 첨부합니다. <a href="#unity">Unity용 추가 절차 보기</a></p>
-<p class="sources"><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">AGENTS.md 공식 안내</a><a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">ChatGPT Pro 요금제</a></p>
+<p class="sources"><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><a href="https://code.claude.com/docs/en/setup">Claude Code 설치와 계정</a><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex의 AGENTS.md 안내</a><a href="https://code.claude.com/docs/en/memory#agents-md">Claude Code의 AGENTS.md 안내</a><a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">ChatGPT Pro 요금제</a></p>
 
   </div>
-  <aside class="done"><b>여기까지 됐으면 다음으로</b><p>README 변경을 직접 확인했고, Codex에 알려줄 규칙을 AGENTS.md에 적었어요.</p></aside>
+  <aside class="done"><b>여기까지 됐으면 다음으로</b><p>README 변경을 직접 확인했고, AI 도구에 알려줄 규칙을 AGENTS.md에 적었어요.</p></aside>
   <div class="pager"><a href="#nas">← NAS와 DSM</a><a class="next" href="#permissions">권한 요청 줄이기 →</a></div>
 </article>
 <article id="permissions" aria-labelledby="title-permissions">
@@ -213,27 +224,35 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <p class="lead">친구의 cx 환경에서는 이제 승인 요청을 거의 보지 않습니다. 새 NAS에서도 같은 사용감을 목표로, 자주 하는 일과 가끔만 하는 관리 작업을 나눠 설정해 보세요.</p>
   <div class="cards concepts" style="--columns:3">
     <div><h2>파일 권한</h2><p>DSM 계정과 컨테이너 사용자에게 폴더를 읽고 쓸 권한이 있는지</p></div>
-    <div><h2>Codex 실행 범위</h2><p>Codex가 어디에 쓰고 어떤 명령을 실행할 수 있는지</p></div>
+    <div><h2>AI 도구 실행 범위</h2><p>Codex나 Claude Code가 어디에 쓰고 어떤 명령을 실행할 수 있는지</p></div>
     <div><h2>승인과 로그인</h2><p>범위 밖 동작을 누가 승인하는지, GitHub 같은 서비스에 어느 계정으로 연결하는지</p></div>
   </div>
   <div class="prose">
     <h2>같은 질문이 반복되면 원인부터 확인</h2>
-    <p><b>Codex 승인 창</b>은 도구가 허용된 실행 범위를 벗어나려 할 때 나타날 수 있습니다. <b>Permission denied</b>는 NAS 공유 폴더 권한이나 컨테이너의 사용자 ID 문제일 수 있습니다. <b>GitHub 로그인 요청</b>은 서비스 인증 문제입니다. AI에게 실행 위치와 가린 오류 문구를 알려주면 어느 쪽에서 고쳐야 하는지 좁힐 수 있습니다.</p>
+    <p><b>Codex나 Claude Code의 승인 창</b>은 도구가 허용된 실행 범위를 벗어나려 할 때 나타날 수 있습니다. <b>Permission denied</b>는 NAS 공유 폴더 권한이나 컨테이너의 사용자 ID 문제일 수 있습니다. <b>GitHub 로그인 요청</b>은 서비스 인증 문제입니다. AI에게 실행 위치와 가린 오류 문구를 알려주면 어느 쪽에서 고쳐야 하는지 좁힐 수 있습니다.</p>
     <h2>평소 하는 일을 프로젝트 안에 모으기</h2>
     <ol>
       <li><b>프로젝트 폴더에서 시작합니다.</b> 같은 프로젝트를 열 때 cx가 올바른 작업 폴더와 개발 컨테이너로 들어가는지 확인합니다. 읽기, 수정, 로컬 테스트를 같은 위치에서 재현해 봅니다.</li>
       <li><b>도구와 쓰기 경로를 정리합니다.</b> 매번 설치하는 Git·Python·Node 같은 의존성은 개발 이미지나 준비 과정으로 옮깁니다. 결과물이나 임시 파일이 불필요하게 프로젝트 밖에 쓰이는지 확인합니다. 마운트에 쓸 수 없다면 DSM 공유 폴더 권한과 컨테이너의 UID/GID부터 확인합니다.</li>
-      <li><b>기본 정책을 확인합니다.</b> Codex CLI의 <code>/permissions</code>에서 현재 설정을 확인합니다. <code>workspace-write</code>와 <code>on-request</code> 조합은 허용 범위 안의 작업을 진행하고, 범위 밖이 필요할 때 요청하는 출발점입니다. 조직이나 실행 환경이 관리하는 정책이 있다면 그 설정을 따릅니다.</li>
-      <li><b>남은 반복만 좁게 다룹니다.</b> 범위 밖 쓰기가 꼭 필요하다면 필요한 폴더 하나를 추가할 수 있는지 확인하세요. 같은 명령 하나가 계속 승인 대상이라면 공식 실행 규칙에서 해당 명령과 인수에 한정할 수 있는지 살펴보세요. 포괄적인 셸, <code>sudo</code>, 삭제, Docker 관리에 일괄 허용을 주면 권한 범위가 크게 넓어집니다.</li>
+      <li><b>기본 정책을 확인합니다.</b> Codex CLI의 <code>/permissions</code>에서 현재 설정을 확인합니다. <code>workspace-write</code>와 <code>on-request</code> 조합은 허용 범위 안의 작업을 진행하고, 범위 밖이 필요할 때 요청하는 출발점입니다. Claude Code는 아래의 권한 모드를 확인합니다. 조직이나 실행 환경이 관리하는 정책이 있다면 그 설정을 따릅니다.</li>
+      <li><b>남은 반복만 좁게 다룹니다.</b> 범위 밖 쓰기가 꼭 필요하다면 필요한 폴더 하나를 추가할 수 있는지 확인하세요. 같은 명령 하나가 계속 승인 대상이라면 Codex의 실행 규칙이나 Claude Code의 <code>/permissions</code> 허용 규칙에서 해당 명령과 인수에 한정할 수 있는지 살펴보세요. 포괄적인 셸, <code>sudo</code>, 삭제, Docker 관리에 일괄 허용을 주면 권한 범위가 크게 넓어집니다.</li>
     </ol>
-    <p>지원 환경이라면 <b>자동 검토(Approve for me)</b>는 일부 승인 요청을 대신 심사합니다. 작업 범위와 관리 정책은 여전히 적용됩니다. 격리 자체가 실패했다는 오류가 보이면 실행 환경의 격리 지원부터 확인합니다. 파일·명령 권한을 줄 때와는 다른 문제입니다.</p>
+    <p>Codex의 지원 환경이라면 <b>자동 검토(Approve for me)</b>는 일부 승인 요청을 대신 심사합니다. 작업 범위와 관리 정책은 여전히 적용됩니다. 격리 자체가 실패했다는 오류가 보이면 실행 환경의 격리 지원부터 확인합니다. 파일·명령 권한을 줄 때와는 다른 문제입니다.</p>
+    <h2>Claude Code는 권한 모드로 조절</h2>
+    <p>대화 중 <code>Shift+Tab</code>을 누르면 권한 모드가 바뀝니다. 최근 버전은 따로 정하지 않으면 <code>auto</code>로 시작할 수 있으니 현재 모드부터 확인하세요. 처음에는 <code>default</code>로 바꿔 어떤 요청이 나오는지 보고, 익숙해지면 아래에서 고르세요.</p>
+    <dl class="inventory">
+      <dt><code>default</code></dt><dd>작업 폴더의 파일 읽기는 바로 하고, 수정이나 명령 실행은 물어봅니다.</dd>
+      <dt><code>acceptEdits</code></dt><dd>파일 수정과 폴더 만들기 같은 기본 파일 작업까지 묻지 않습니다. 바뀐 내용을 직접 검토하며 진행할 때 알맞습니다.</dd>
+      <dt><code>auto</code></dt><dd>별도의 안전 검사를 거치며 대부분의 작업을 묻지 않고 진행합니다. 승인 창은 줄지만 안전을 보장하지는 않으므로 중요한 변경은 직접 확인하세요.</dd>
+      <dt><code>bypassPermissions</code></dt><dd>거의 모든 확인을 건너뜁니다. 격리된 컨테이너나 가상 머신 전용입니다. NAS 폴더가 연결된 cx 컨테이너에서는 실제 파일이 바뀌므로 평소 설정으로 쓰지 마세요.</dd>
+    </dl>
     <p><b>기존 환경에서 확인한 예.</b> 가이드를 작업한 NAS의 Codex 사용자 설정에는 <code>workspace-write</code>와 <code>on-request</code>가 있었습니다. 실행할 때 적용되는 정책은 세션이나 실행 옵션에 따라 달라질 수 있으므로, 친구가 평소 <code>cx</code>를 여는 터미널에서 실제 적용 범위를 함께 확인하세요.</p>
     <h2>AGENTS.md에는 작업 방법을 적기</h2>
-    <p>예를 들어 “읽기·편집·로컬 테스트는 프로젝트 안에서 진행한다. 푸시는 공통 릴리스 규칙이나 명시적인 요청에 따른다. 삭제, 새 공개 범위와 DSM 설정 변경은 실행 전에 확인한다. 승인 요청이 반복되면 먼저 원인을 조사한다.”라고 씁니다. 이 지침은 작업 방식을 정합니다. 실제 실행 권한은 Codex 설정과 DSM·컨테이너에서 정합니다.</p>
-    <p class="sources"><a href="https://learn.chatgpt.com/docs/agent-approvals-security">Codex 승인과 자동 검토</a><a href="https://learn.chatgpt.com/docs/sandboxing">Codex 작업 범위와 실행 규칙</a></p>
+    <p>예를 들어 “읽기·편집·로컬 테스트는 프로젝트 안에서 진행한다. 푸시는 공통 릴리스 규칙이나 명시적인 요청에 따른다. 삭제, 새 공개 범위와 DSM 설정 변경은 실행 전에 확인한다. 승인 요청이 반복되면 먼저 원인을 조사한다.”라고 씁니다. 이 지침은 작업 방식을 정합니다. 실제 실행 권한은 Codex나 Claude Code의 설정과 DSM·컨테이너에서 정합니다.</p>
+    <p class="sources"><a href="https://learn.chatgpt.com/docs/agent-approvals-security">Codex 승인과 자동 검토</a><a href="https://learn.chatgpt.com/docs/sandboxing">Codex 작업 범위와 실행 규칙</a><a href="https://code.claude.com/docs/en/permission-modes">Claude Code 권한 모드</a></p>
   </div>
   <aside class="done"><b>여기까지 됐으면 다음으로</b><p>연습 프로젝트를 다시 열어 파일을 읽고 수정하고 테스트하는 동안 반복 승인이 없어요. 멈추는 작업이 있다면 어느 설정 때문인지 설명할 수 있어요.</p></aside>
-  <div class="pager"><a href="#codex">← Codex·cx·작업 규칙</a><a class="next" href="#git-python">터미널·Git·Python →</a></div>
+  <div class="pager"><a href="#codex">← AI 도구·cx·작업 규칙</a><a class="next" href="#git-python">터미널·Git·Python →</a></div>
 </article>
 <article id="git-python" aria-labelledby="title-git-python">
   <div class="eyebrow">06 / 13 · 터미널·Git·Python</div>
@@ -255,7 +274,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 </dl>
 <h2>첫 실습은 브라우저에서</h2>
 <ol><li><a href="https://github.com/signup">GitHub에서 무료 계정을 만들고</a> 이메일을 인증합니다. 로그인 후 New repository를 누릅니다. 이 연습은 브라우저에서 하므로 Git을 미리 설치할 필요가 없습니다.</li><li>연습 이름을 적고 Private을 선택한 뒤 README를 추가합니다. README는 프로젝트를 열었을 때 먼저 보이는 소개 파일입니다.</li><li>README의 연필 버튼으로 한 줄을 바꾸고 커밋 메시지를 적습니다. 변경 이력에서 새 커밋을 확인합니다.</li></ol>
-<p>그다음 Codex에게 내 PC에 연습 저장소를 Clone하는 방법을 물어보세요. <code>git status -sb</code>는 지금 바뀐 파일과 작업 중인 브랜치를, <code>git diff</code>는 Git이 추적하는 파일에서 바뀐 줄을 보여줍니다. 새 파일은 목록에서 찾고 직접 열어보거나 스테이징 후 <code>git diff --cached</code>로 확인합니다.</p>
+<p>그다음 Codex나 Claude Code에 내 PC에 연습 저장소를 Clone하는 방법을 물어보세요. <code>git status -sb</code>는 지금 바뀐 파일과 작업 중인 브랜치를, <code>git diff</code>는 Git이 추적하는 파일에서 바뀐 줄을 보여줍니다. 새 파일은 목록에서 찾고 직접 열어보거나 스테이징 후 <code>git diff --cached</code>로 확인합니다.</p>
 <p class="sources"><a href="https://docs.github.com/en/get-started/using-github/hello-world">GitHub 첫 저장소 실습</a><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages 공식 도움말</a></p>
 <h2>Python은 필요한 프로젝트부터</h2><p>파일 목록을 만들거나 테스트를 돌릴 때 쓰기 좋습니다. 프로젝트마다 서로 다른 라이브러리를 쓰게 되면 <b>가상 환경</b>으로 설치 공간을 분리합니다. 의존성은 프로젝트 문서나 목록에 기록하고, 가상 환경 폴더와 인증 정보는 Git에서 제외합니다.</p>
 
@@ -271,7 +290,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="prose">
     <h2>왜 쓰나요?</h2><p>예를 들어 한 프로젝트에는 Python이 필요하고 다른 프로젝트에는 Node.js가 필요할 수 있습니다. 개발용 컨테이너로 도구를 설치하면 DSM에 직접 추가하는 도구를 줄일 수 있습니다. 컨테이너를 새로 만들어도 프로젝트가 남도록 NAS 폴더를 작업 경로에 <b>마운트</b>합니다. <b>Compose</b>에 이미지, 마운트, 실행할 서비스를 적으면 나중에 같은 구성을 다시 만들기 쉽습니다.</p>
 <p>예를 들어 하나의 이미지에서 컨테이너 두 개를 만들면 같은 도구를 쓰지만 서로 다른 실행 공간을 갖습니다. NAS의 연습 폴더를 한 컨테이너의 <code>/workspace</code>에 연결하면 그 두 경로가 같은 파일을 가리킵니다. <b>호스트</b>는 컨테이너 바깥의 NAS를 뜻합니다. Compose에 적는 왼쪽 경로가 호스트 폴더이고 오른쪽 경로는 컨테이너에서 보이는 위치입니다.</p>
-<h2>cx 공통 환경은 프로젝트 폴더와 Codex를 함께 연결</h2><p>NAS의 연습 폴더를 컨테이너의 <code>/workspace</code>에 연결합니다. 컨테이너의 Codex가 테스트 파일을 쓰면 File Station에서도 같은 파일이 보입니다. Codex 설정과 로그인 상태가 담긴 개발 계정 홈은 프로젝트와 별도 폴더에 보관합니다. 이렇게 두면 <a href="#upgrade">Codex Docker Upgrade</a>에서 개발 도구를 교체할 때도 두 폴더를 다시 연결해 같은 작업을 이어갈 수 있습니다.</p>
+<h2>cx 공통 환경은 프로젝트 폴더와 AI 도구를 함께 연결</h2><p>NAS의 연습 폴더를 컨테이너의 <code>/workspace</code>에 연결합니다. 컨테이너의 Codex나 Claude Code가 테스트 파일을 쓰면 File Station에서도 같은 파일이 보입니다. 두 도구의 설정과 로그인 상태가 담긴 개발 계정 홈은 프로젝트와 별도 폴더에 보관합니다. 이렇게 두면 <a href="#upgrade">Codex Docker Upgrade</a>에서 개발 도구를 교체할 때도 두 폴더를 다시 연결해 같은 작업을 이어갈 수 있습니다.</p>
 <h2>권한 오류가 나는 이유</h2><p>DSM의 사용자와 컨테이너 속 사용자가 같은 이름이어도 소유권은 숫자 ID로 판단될 수 있습니다. 쓰기가 실패하면 공유 폴더 접근 권한과 컨테이너의 UID/GID를 먼저 확인하세요. Docker 관리 권한과 접근 가능한 마운트는 필요한 범위로 제한합니다.</p>
 <p class="sources"><a href="https://docs.docker.com/compose/">Docker Compose 공식 안내</a></p>
 
@@ -295,9 +314,12 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
     <h2>기존 NAS에서 확인한 갱신 흐름</h2>
     <p class="route"><span>현재 버전과 마운트 확인</span> → <span>개발 홈 백업</span> → <span>후보 이미지 빌드</span> → <span>임시 홈에서 실행 확인</span> → <span>확인 후 실제 교체</span></p>
     <p>NAS 운영 문서와 <code>codex-update</code> 보조 도구에서 백업, 버전을 지정한 후보 이미지 빌드, 임시 홈에서 Codex 버전·작업 폴더 접근과 격리를 확인하는 절차를 확인했습니다. 이 보조 도구의 후보 검증과 운영 반영은 별도입니다. 실제 cx 메뉴가 이 스크립트를 어떻게 호출하는지는 이번 세션에서 확인하지 못했습니다.</p>
+    <h2>Claude Code는 따로 갱신</h2>
+    <p>이 환경의 Claude Code는 이미지가 아니라 <b>개발 홈</b>에 npm으로 설치되어 있습니다. 홈은 NAS에 남으므로 컨테이너를 새로 만들어도 Claude Code가 유지되고, 위의 이미지 교체로 버전이 바뀌지도 않습니다. 기본 설정에서는 스스로 업데이트를 확인합니다. 직접 갱신하려면 진행 중인 Claude Code 작업을 마친 뒤 개발 컨테이너에서 실행하세요.</p>
+    <p><code>claude --version</code>으로 현재 버전을, <code>claude doctor</code>로 설치와 자동 업데이트 상태를 확인하고 <code>claude update</code>로 갱신합니다. 명령을 찾을 수 없다고 나오면 <code>~/.local/bin</code>이 PATH에 있는지 확인하세요. 새 이미지로 바꾼 뒤에는 Codex와 Claude Code가 모두 열리는지 봅니다.</p>
     <h2>언제 누르면 되나요?</h2>
-    <p>새 Codex 버전의 기능이나 수정 사항이 필요하거나 재설치해야 할 때 쓰세요. 먼저 현재 Codex 작업이 끝났는지 확인합니다. 후보가 통과하면 기존 Compose의 개발 서비스에만 적용하고 같은 프로젝트를 다시 엽니다. 버전, 프로젝트 쓰기, 설정 유지 여부를 확인하세요. 이 작업의 대상은 <b>개발 컨테이너</b>입니다. DSM 자체의 업데이트, ChatGPT 요금제 변경, 프로젝트 웹 서비스 배포는 각각 다른 메뉴에서 다룹니다.</p>
-    <p class="sources"><a href="https://docs.docker.com/reference/cli/docker/compose/up/">Docker Compose의 이미지 교체와 마운트 유지</a></p>
+    <p>새 Codex 버전의 기능이나 수정 사항이 필요하거나 재설치해야 할 때 쓰세요. 컨테이너를 교체하면 안에서 실행 중인 두 도구가 모두 멈추므로, 먼저 Codex와 Claude Code 작업이 끝났는지 확인합니다. 후보가 통과하면 기존 Compose의 개발 서비스에만 적용하고 같은 프로젝트를 다시 엽니다. 버전, 프로젝트 쓰기, 설정 유지 여부를 확인하세요. 이 작업의 대상은 <b>개발 컨테이너</b>입니다. DSM 자체의 업데이트, AI 서비스의 요금제 변경, 프로젝트 웹 서비스 배포는 각각 다른 메뉴에서 다룹니다.</p>
+    <p class="sources"><a href="https://docs.docker.com/reference/cli/docker/compose/up/">Docker Compose의 이미지 교체와 마운트 유지</a><a href="https://code.claude.com/docs/en/setup#update-claude-code">Claude Code 업데이트</a></p>
   </div>
   <aside class="done"><b>동작 확인</b><p>후보 이미지에서 쓸 Codex 버전을 확인했고, 운영 적용 전에 프로젝트와 설정의 저장 위치 및 이전 이미지로 되돌리는 방법을 설명할 수 있어요.</p></aside>
   <div class="pager"><a href="#docker">← Docker·Compose</a><a class="next" href="#mobile">모바일·Tailscale·SSH →</a></div>
@@ -390,8 +412,8 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 <article id="unity" aria-labelledby="title-unity">
   <div class="eyebrow">12 / 13 · Unity 개발</div>
   <h1 id="title-unity" tabindex="-1">Unity는 NAS에서 빌드하고 모바일에서 확인</h1>
-  <p class="lead">이 cx 환경에서는 PC의 Unity 에디터를 자주 열지 않습니다. NAS에서 Codex로 작업을 끝내고, GitHub Release에 올라간 APK를 Android 휴대폰에 설치해 대부분의 게임 변경을 확인합니다.</p>
-  <div class="cards concepts" style="--columns:3"><div><h2>NAS · Codex</h2><p>Unity 코드와 설정을 수정하고 프로젝트의 Android 빌드를 실행</p></div><div><h2>GitHub Release</h2><p>버전별 변경 사항, 실제 화면과 연결되는 README, 설치용 APK 제공</p></div><div><h2>Android 휴대폰</h2><p>APK를 내려받아 설치하고 조작·화면·실제 실행을 확인</p></div></div>
+  <p class="lead">이 cx 환경에서는 PC의 Unity 에디터를 자주 열지 않습니다. NAS에서 Codex나 Claude Code로 작업을 끝내고, GitHub Release에 올라간 APK를 Android 휴대폰에 설치해 대부분의 게임 변경을 확인합니다.</p>
+  <div class="cards concepts" style="--columns:3"><div><h2>NAS · AI 도구</h2><p>Unity 코드와 설정을 수정하고 프로젝트의 Android 빌드를 실행</p></div><div><h2>GitHub Release</h2><p>버전별 변경 사항, 실제 화면과 연결되는 README, 설치용 APK 제공</p></div><div><h2>Android 휴대폰</h2><p>APK를 내려받아 설치하고 조작·화면·실제 실행을 확인</p></div></div>
   <div class="prose">
     <h2>왜 APK로 확인하나요?</h2>
     <p><b>APK</b>는 Android 앱 설치 파일입니다. 실제로 배포하는 파일을 휴대폰에서 열면 작은 화면의 글자와 버튼 크기, 터치 입력, 첫 실행, 화면 회전, 렌더링과 체감 속도를 실제 사용 환경에서 확인할 수 있습니다. PC의 Play 모드는 문제 원인을 살피거나 에디터에서 씬을 편집할 때 필요에 따라 사용합니다.</p>
@@ -420,16 +442,16 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 
   <div class="prose">
     <h2>기본 환경</h2>
-    <div class="checklist"><label><input type="checkbox" data-check="beginner-dsm"> DSM 로그인과 연습 파일 확인</label><label><input type="checkbox" data-check="beginner-codex"> Codex로 연습 파일을 수정하고 변경 확인</label><label><input type="checkbox" data-check="beginner-rules"> AGENTS.md에 내 작업 규칙 기록</label><label><input type="checkbox" data-check="beginner-git"> Git으로 변경을 검토하고 로컬 커밋 작성</label><label><input type="checkbox" data-check="beginner-permissions"> 연습 작업에서 반복 승인이 줄었는지 확인</label></div><h2>필요할 때 추가</h2><div class="checklist"><label><input type="checkbox" data-check="beginner-docker"> 컨테이너에서 만든 파일이 NAS 폴더에 남는지 확인</label><label><input type="checkbox" data-check="beginner-mobile"> 셀룰러에서 Termius로 NAS에 SSH 접속</label><label><input type="checkbox" data-check="beginner-telegram"> 선택한 cx 프로젝트의 Telegram 테스트 알림 확인</label><label><input type="checkbox" data-check="beginner-web"> 브라우저에서 연습 웹과 API 응답 확인</label><label><input type="checkbox" data-check="beginner-unity-mobile"> GitHub Release의 Unity APK를 휴대폰에 설치해 확인</label><label><input type="checkbox" data-check="beginner-backup"> 중요한 프로젝트와 앱 데이터의 백업 및 복원 확인</label></div><p>체크는 이 브라우저에 저장됩니다. 다른 기기에서 가이드를 열면 그 기기에서 다시 체크할 수 있습니다.</p>
+    <div class="checklist"><label><input type="checkbox" data-check="beginner-dsm"> DSM 로그인과 연습 파일 확인</label><label><input type="checkbox" data-check="beginner-codex"> Codex나 Claude Code로 연습 파일을 수정하고 변경 확인</label><label><input type="checkbox" data-check="beginner-rules"> AGENTS.md에 내 작업 규칙 기록</label><label><input type="checkbox" data-check="beginner-git"> Git으로 변경을 검토하고 로컬 커밋 작성</label><label><input type="checkbox" data-check="beginner-permissions"> 연습 작업에서 반복 승인이 줄었는지 확인</label></div><h2>필요할 때 추가</h2><div class="checklist"><label><input type="checkbox" data-check="beginner-second-ai"> 두 AI 도구를 모두 쓴다면 같은 프로젝트에서 각각 AGENTS.md 규칙을 읽는지 확인</label><label><input type="checkbox" data-check="beginner-docker"> 컨테이너에서 만든 파일이 NAS 폴더에 남는지 확인</label><label><input type="checkbox" data-check="beginner-mobile"> 셀룰러에서 Termius로 NAS에 SSH 접속</label><label><input type="checkbox" data-check="beginner-telegram"> 선택한 cx 프로젝트의 Telegram 테스트 알림 확인</label><label><input type="checkbox" data-check="beginner-web"> 브라우저에서 연습 웹과 API 응답 확인</label><label><input type="checkbox" data-check="beginner-unity-mobile"> GitHub Release의 Unity APK를 휴대폰에 설치해 확인</label><label><input type="checkbox" data-check="beginner-backup"> 중요한 프로젝트와 앱 데이터의 백업 및 복원 확인</label></div><p>체크는 이 브라우저에 저장됩니다. 다른 기기에서 가이드를 열면 그 기기에서 다시 체크할 수 있습니다.</p>
   </div>
   <div class="prose">
     <h2>구성을 가볍게 유지하기</h2>
     <p>공통 개발 컨테이너로 시작하고 프로젝트마다 별도 실행 환경이 필요한 서비스를 Compose에 추가하세요. 같은 프로젝트를 PC와 NAS에서 동시에 편집하려면 각 기기에서 별도 작업본을 쓰고 Git으로 변경을 주고받는 편이 충돌을 추적하기 쉽습니다. NAS에서 빌드하느라 파일 서비스가 느려진다면 리소스 모니터에서 CPU와 메모리를 확인하세요. 용량이 부족할 때는 별도 빌드 환경을 쓰더라도 같은 릴리스와 모바일 검증 절차를 유지할 수 있습니다.</p>
-    <p>설치가 끝났으면 Codex에 비밀값 없이 이미지 버전, 프로젝트를 여는 순서, 백업 위치와 복원 확인 방법을 짧은 문서로 정리해 달라고 요청하세요. 다음에 NAS를 바꿀 때 그 문서부터 시작할 수 있습니다.</p>
+    <p>설치가 끝났으면 AI 도구에 비밀값 없이 이미지 버전, 프로젝트를 여는 순서, 백업 위치와 복원 확인 방법을 짧은 문서로 정리해 달라고 요청하세요. 다음에 NAS를 바꿀 때 그 문서부터 시작할 수 있습니다.</p>
     <h2>막혔을 때 전달할 내용</h2>
     <p>어느 화면에서 무엇을 눌렀는지 또는 어떤 명령을 실행했는지, 민감한 부분을 가린 오류 문구를 AI에게 보내세요. 설치를 처음부터 다시 요청하지 않아도 됩니다.</p>
   </div>
-  <aside class="done"><b>여기까지 됐으면 다음으로</b><p>다른 날 다시 접속해 프로젝트를 열고, Codex와 변경 한 건을 검토할 수 있어요.</p></aside>
+  <aside class="done"><b>여기까지 됐으면 다음으로</b><p>다른 날 다시 접속해 프로젝트를 열고, AI 도구와 변경 한 건을 검토할 수 있어요.</p></aside>
   <div class="pager"><a href="#unity">← Unity 개발</a><a class="next" href="#map">처음으로 ↑</a></div>
 </article>
 </main>
@@ -486,7 +508,7 @@ for (const button of document.querySelectorAll(".prompt-copy")) {
     const message = section.querySelector(".prompt-status");
     try {
       await navigator.clipboard.writeText(prompt.textContent);
-      message.textContent = "요청을 복사했습니다. ChatGPT나 Codex에 붙여 넣으세요.";
+      message.textContent = "요청을 복사했습니다. ChatGPT, Claude 또는 NAS의 AI 도구에 붙여 넣으세요.";
     } catch {
       const details = prompt.closest("details");
       if (details) details.open = true;
