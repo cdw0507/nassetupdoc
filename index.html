@@ -322,7 +322,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
 <article id="telegram" aria-labelledby="title-telegram">
   <div class="eyebrow">10 / 13 · Telegram 알림</div>
   <h1 id="title-telegram" tabindex="-1">NAS 작업 결과를 휴대폰으로 받기</h1>
-  <p class="lead">GeniusTrading은 이미 프로젝트와 관련 Docker에서 Telegram을 사용합니다. 새 cx 프로젝트에는 같은 원리로 공통 알림을 마련해 두면, 빌드가 끝났는지 확인하러 NAS에 다시 접속하는 일을 줄일 수 있습니다.</p>
+  <p class="lead">주식 종목을 조건에 따라 살펴보는 <a href="https://genius.trout-goldeye.ts.net/" target="_blank" rel="noopener noreferrer">GeniusTrading 웹사이트</a>는 프로젝트와 관련 Docker에서 Telegram을 사용합니다. 새 cx 프로젝트에도 공통 알림을 마련하면, 빌드가 끝났는지 확인하러 NAS에 다시 접속하는 일을 줄일 수 있습니다.</p>
   <div class="cards concepts" style="--columns:3">
     <div><h2>내 Telegram 계정</h2><p>휴대폰 앱에서 알림을 읽는 사람의 계정</p></div>
     <div><h2>알림 봇</h2><p>NAS가 메시지를 보낼 수 있도록 만든 별도 발신자</p></div>
@@ -355,6 +355,7 @@ code{font-family:ui-monospace,monospace}p code,li code{background:#e8ebe0;border
   <div class="cards concepts" style="--columns:3"><div><h2>프런트엔드</h2><p>브라우저에서 사용자가 보고 클릭하는 화면</p></div><div><h2>백엔드·API</h2><p>화면의 요청을 받아 결과를 돌려주는 서버와 요청 규칙</p></div><div><h2>데이터 저장소</h2><p>페이지를 닫거나 서비스를 재시작한 뒤에도 남아야 할 정보</p></div></div>
   <div class="prose">
     <h2>GeniusTrading처럼 서버가 일해야 하는 앱</h2>
+    <p>GeniusTrading은 조건에 맞는 주식 종목을 찾아 차트와 목록으로 살펴보는 웹 앱입니다. <a href="https://genius.trout-goldeye.ts.net/" target="_blank" rel="noopener noreferrer"><b>GeniusTrading 실제 화면 열기 ↗</b></a>를 누르면 새 탭의 공개 화면에서 한국 주식 Top 10을 볼 수 있습니다. 이 화면은 Tailscale 앱이나 로그인 없이 열립니다.</p>
     <p>GeniusTrading의 배포 설정은 NAS에서 <b>Next.js 프런트엔드와 Python·FastAPI 백엔드</b>를 각각 Docker 컨테이너로 실행합니다. 브라우저가 보내는 일반 <code>/api/</code> 요청은 Next.js가 Compose 내부의 백엔드로 전달합니다. 백엔드는 시세와 종목 조회를 처리하고 데이터를 미리 받아 캐시에 저장하는 작업도 수행합니다. 사용자와 관심종목은 SQLite에 기록하며, 데이터 폴더를 NAS에 연결해 컨테이너를 교체해도 데이터가 남게 구성했습니다.</p>
     <ul>
       <li><b>공통 데이터.</b> 휴대폰과 PC에서 같은 기록을 보려면 서버에서 데이터를 관리할 수 있습니다.</li>
