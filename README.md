@@ -10,6 +10,6 @@ NAS를 처음 쓰는 사람이 DS925neo+에서 DS920+ 사용자의 cx 개발 흐
 
 5장에서는 반복 승인 원인과 Codex·Claude Code의 권한 설정을 구분하고, 6장에서는 GitHub 계정으로 비공개 연습 저장소를 만들고 커밋을 확인하는 방법을 소개합니다. Docker, 모바일 접속, 웹, Unity는 필요할 때 추가할 수 있습니다.
 
-8장은 `cx update` 하나로 Codex와 Claude Code의 새 버전을 확인하고, 검사를 통과한 버전만 적용하는 흐름을 설명합니다. 9장은 SSH 접속과 함께, SSH 없이 Claude 앱에서 작업하는 Claude 리모트의 사용법과 주의점을 안내합니다. 10장은 Telegram 가입, 봇 만들기와 cx 공통 알림을 다룹니다. 11장에서는 GeniusTrading의 NAS 배포와 이 문서의 GitHub Pages 배포를 비교합니다.
+8장은 `cx update` 하나로 Codex와 Claude Code의 새 버전을 확인하고, 검사를 통과한 버전만 적용하는 흐름을 설명합니다. 9장은 SSH 접속과 함께, SSH 없이 Claude 앱에서 작업하는 Claude 리모트의 사용법과 주의점을 안내합니다. Claude Duet에서 NAS 세션에 일을 맡기는 방법과 질문용 세션을 따로 두는 방법도 담고 있습니다. 10장은 Telegram 가입, 봇 만들기와 cx 공통 알림을 다룹니다. 11장에서는 GeniusTrading의 NAS 배포와 이 문서의 GitHub Pages 배포를 비교합니다.
 
 4장은 Codex와 Claude Code의 계정·설정 차이, 두 도구가 함께 읽는 AGENTS.md, 모든 프로젝트의 10분 자동 릴리스와 README 갱신·커밋·푸시 규칙을 설명합니다. 12장은 Unity Android 프로젝트의 APK 게시와 휴대폰 확인 절차를 다룹니다.
