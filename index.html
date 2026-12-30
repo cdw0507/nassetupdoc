@@ -183,8 +183,8 @@ dd code,td code,pre code{overflow-wrap:anywhere}.commands{background:#e5eddd;bor
       <dt>휴대폰 앱에서 작업하기 · <code>cx 이름 remote</code></dt><dd>한 번 켜 두면 SSH 없이 휴대폰의 Claude 앱에서 이 프로젝트의 작업을 시작합니다. 끌 때는 <code>cx 이름 remote off</code>, 모두 끌 때는 <code>cx remote off</code>를 입력합니다. <a href="#mobile">켜는 순서와 주의할 점 보기</a></dd>
       <dt>새 프로젝트 · 메뉴 <code>N</code>, <code>cx new</code></dt><dd>Unity, 웹, Python, 일반 중에서 고르면 GitHub 저장소(기본 비공개)와 <code>README.md</code>, <code>AGENTS.md</code>, 이를 불러오는 <code>CLAUDE.md</code>를 준비합니다. 이 가이드의 <code>cx n</code>은 새 NAS용 cx에 만들 명령이며, 기존 cx에서는 이 기능에 해당합니다.</dd>
       <dt>기존 저장소 가져오기 · 메뉴 <code>G</code>, <code>cx clone</code></dt><dd>GitHub 저장소를 내려받아 프로젝트로 등록합니다. 중간에 끊긴 등록은 <code>cx resume</code>으로 이어 갑니다.</dd>
-      <dt>프로젝트 삭제 · 메뉴 <code>D</code>, <code>cx delete 이름</code></dt><dd>폴더 크기, 커밋·푸시하지 않은 작업과 GitHub에 없는 파일을 먼저 보여줍니다. 그다음 프로젝트 이름을 입력하면 <b>휴지통으로 이동</b>합니다. 실행 중인 프로젝트는 삭제할 수 없고 GitHub 저장소는 그대로 남습니다.</dd>
-      <dt>휴지통 · 메뉴 <code>T</code>, <code>cx trash</code></dt><dd>옮긴 프로젝트를 복원하거나 완전히 삭제합니다. 완전히 삭제해야 디스크 공간이 늘어나며, 그 뒤에는 되돌릴 수 없습니다.</dd>
+      <dt>프로젝트 삭제 · 메뉴 <code>D</code>, <code>cx delete 이름</code></dt><dd>폴더 크기, 커밋·푸시하지 않은 작업과 GitHub에 없는 파일을 먼저 보여줍니다. 그다음 프로젝트 이름을 입력하면 <b>휴지통으로 이동</b>합니다. 실행 중인 세션이 있으면 알려 주고, 이름을 입력하면 멈춘 뒤 옮깁니다. GitHub 저장소는 그대로 남습니다. 휴지통에 있는 프로젝트와 같은 이름으로는 새로 만들거나 가져올 수 없습니다.</dd>
+      <dt>휴지통 · 메뉴 <code>T</code>, <code>cx trash</code></dt><dd>옮긴 프로젝트를 복원하거나 완전히 삭제합니다. 완전히 삭제해야 디스크 공간이 늘어나며, 그 뒤에는 되돌릴 수 없습니다. NAS에서 지운 다음 내 GitHub 저장소도 지울지 묻습니다. <code>소유자/저장소</code>를 똑같이 입력해야만 지우고, Enter만 누르면 남겨 둡니다. 저장소 삭제 권한은 그때만 브라우저에서 승인받고 끝나면 폐기합니다.</dd>
       <dt>도구 업데이트 · 메뉴 <code>U</code>, <code>cx update</code></dt><dd>Codex와 Claude Code의 새 버전을 확인하고 필요한 것만 갱신합니다. <a href="#upgrade">업데이트 흐름 보기</a></dd>
       <dt>작업을 켜 둔 채 나오기 · <code>Ctrl+B</code>를 눌렀다 뗀 뒤 <code>D</code></dt><dd>tmux 세션이 NAS에서 계속 실행됩니다. 같은 명령을 다시 입력하면 하던 화면으로 돌아갑니다. <code>cx list</code>에는 실행 중인 도구가 표시됩니다.</dd>
     </dl>
