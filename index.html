@@ -519,6 +519,14 @@ sudo chmod 660 /var/run/docker.sock</code></pre>
     <p><b>GitHub Free에서는 Pages 소스 저장소가 Public이어야 합니다.</b> 여기서 Free나 Pro는 GitHub 요금제를 뜻합니다. Public이면 사이트뿐 아니라 저장소의 소스와 Git 이력도 누구나 볼 수 있습니다. 비공개 연습 저장소는 그대로 두고, 배포할 파일만 새 공개 저장소에 넣는 방법이 간단합니다. GitHub Pro·Team 등은 Private 저장소에서 Pages를 쓸 수 있는 경우가 있지만, 저장소를 비공개로 해도 게시한 사이트는 공개될 수 있습니다. 저장소 공개 범위와 사이트 방문 권한은 따로 확인하세요.</p>
     <p>이 가이드처럼 파일 한 개를 게시하려면 공개용 저장소에 <code>index.html</code>을 넣고 <b>Settings → Pages</b>에서 게시할 브랜치와 폴더를 선택합니다. 예를 들어 <code>main</code>의 루트에 파일을 넣었다면 <code>main</code>과 <code>/(root)</code>를 고르면 됩니다. 배포가 끝나면 표시된 웹 주소를 친구에게 보내세요.</p>
     <p class="sources"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages 기능과 요금제</a><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">저장소 공개 여부와 Pages 만들기</a></p>
+    <h2 id="publish">“게시해”라고 말했을 때</h2>
+    <p>cx의 공통 규칙에 게시 순서를 적어 두었습니다. Codex와 Claude Code에 <b>“게시해”</b>라고 하면 프로젝트 종류에 맞춰 아래까지 진행합니다. 설치 파일을 만드는 <a href="#codex">릴리스</a>와는 다른 요청이며, 리모트의 1시간 타이머도 기다리지 않습니다.</p>
+    <dl class="inventory">
+      <dt>파일만 게시하는 프로젝트</dt><dd>커밋하고 푸시합니다. GitHub Pages라면 공개 주소에 반영됐는지도 확인합니다.</dd>
+      <dt>NAS 컨테이너로 돌아가는 프로젝트</dt><dd>커밋·푸시한 뒤 바뀐 부분을 재빌드하고 재시작합니다. DB는 꼭 필요할 때만 백업하고 진행합니다. 화면이 열리는 것을 확인하면 “MagicDNS 주소로 접속하거나 <kbd>Ctrl+F5</kbd>를 누르세요”라고 안내합니다.</dd>
+      <dt>프로젝트 AI가 컨테이너를 다룰 수 없을 때</dt><dd>cx의 일반 프로젝트는 Docker에 연결돼 있지 않습니다. 연결하면 NAS의 모든 컨테이너를 다룰 수 있어 관리자 권한과 같아지기 때문입니다. 이때 AI는 필요한 재빌드·재시작 내용을 적어 주고, 실제 실행은 NAS 전체를 다루는 <code>cx 0</code>에서 맡깁니다.</dd>
+      <dt>구글 로그인 같은 인증</dt><dd>cx가 자동으로 설정하지 않습니다. 필요한 프로젝트에서 AI와 함께 로그인 방식, 허용할 계정, 접속 주소를 정해 설정하세요. 비밀값은 저장소에 넣지 않습니다.</dd>
+    </dl>
 
   </div>
   <aside class="done"><b>여기까지 됐으면 다음으로</b><p>내 웹사이트가 파일만으로 되는지, 서버가 필요한지, 링크를 누구에게 열어줄지 설명할 수 있어요.</p></aside>
