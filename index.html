@@ -176,11 +176,11 @@ dd code,td code,pre code{overflow-wrap:anywhere}.commands{background:#e5eddd;bor
     <h2>어떤 선택이든 같은 바탕에서 시작</h2>
     <p><a href="#map">새 프로젝트 메뉴</a>에서 소개 페이지를 고르면 지금 구성으로 할 수 있는 가장 작은 결과물을 얻습니다. 공통 바탕은 DSM의 저장 폴더, 개발 컨테이너, Git, AI 도구와 작업 규칙입니다. 메뉴가 달라져도 이 바탕은 유지하고, 선택한 프로젝트에 필요한 도구만 추가합니다.</p>
     <h2>cx 메뉴와 명령</h2>
-    <p>기존 DS920+의 cx 기준입니다. NAS에 SSH로 접속해 <code>cx</code>를 입력하면 프로젝트 목록과 메뉴가 나옵니다. 아래의 <code>이름</code>에는 목록의 번호, 프로젝트 이름, 단축 명령 중 아무것이나 쓸 수 있습니다.</p>
+    <p>기존 DS920+의 cx 기준입니다. NAS에 SSH로 접속해 <code>cx</code>를 입력하면 프로젝트 목록과 메뉴가 나옵니다. 아래의 <code>이름</code>에는 목록의 번호, 프로젝트 이름, 단축 명령 중 아무것이나 쓸 수 있습니다. 메뉴에서 없는 번호나 글쇠를 입력하면 안내한 뒤 다시 입력받습니다.</p>
     <dl class="inventory">
       <dt>프로젝트 열기 · <code>cx 이름</code></dt><dd><code>1 Codex</code>, <code>2 Claude</code>, <code>3 Claude 리모트</code> 중에서 고릅니다. Enter만 누르면 리모트를 빼고 실행 중인 도구가 하나일 때는 그 도구가, 아니면 마지막에 쓴 도구가 열립니다. 프로젝트를 등록할 때 정한 짧은 단축 명령만 입력해도 같습니다.</dd>
       <dt>도구를 정해 바로 열기 · <code>cx 이름 claude</code></dt><dd>선택 화면을 건너뜁니다. Codex는 <code>cx 이름 codex</code>입니다. 처음 Claude Code를 열 때는 Claude 계정으로 한 번 로그인합니다.</dd>
-      <dt>휴대폰 앱에서 작업하기 · <code>cx 이름 remote</code></dt><dd>한 번 켜 두면 SSH 없이 휴대폰의 Claude 앱에서 이 프로젝트의 작업을 시작합니다. 끌 때는 <code>cx 이름 remote off</code>, 모두 끌 때는 <code>cx remote off</code>를 입력합니다. <a href="#mobile">켜는 순서와 주의할 점 보기</a></dd>
+      <dt>휴대폰 앱에서 작업하기 · <code>cx 이름 remote</code></dt><dd>한 번 켜 두면 SSH 없이 휴대폰의 Claude 앱에서 이 프로젝트의 작업을 시작합니다. 켜지면 안내만 보여 주고 셸이나 메뉴로 바로 돌아옵니다. 켜 둔 화면은 <code>cx 이름 remote view</code>로 봅니다. 끌 때는 <code>cx 이름 remote off</code>, 모두 끌 때는 <code>cx remote off</code>를 입력합니다. <a href="#mobile">켜는 순서와 주의할 점 보기</a></dd>
       <dt>새 프로젝트 · 메뉴 <code>N</code>, <code>cx new</code></dt><dd>Unity, 웹, Python, 일반 중에서 고르면 GitHub 저장소(기본 비공개)와 <code>README.md</code>, <code>AGENTS.md</code>, 이를 불러오는 <code>CLAUDE.md</code>를 준비합니다. 이 가이드의 <code>cx n</code>은 새 NAS용 cx에 만들 명령이며, 기존 cx에서는 이 기능에 해당합니다.</dd>
       <dt>기존 저장소 가져오기 · 메뉴 <code>G</code>, <code>cx clone</code></dt><dd>GitHub 저장소를 내려받아 프로젝트로 등록합니다. 중간에 끊긴 등록은 <code>cx resume</code>으로 이어 갑니다.</dd>
       <dt>프로젝트 삭제 · 메뉴 <code>D</code>, <code>cx delete 이름</code></dt><dd>폴더 크기, 커밋·푸시하지 않은 작업과 GitHub에 없는 파일을 먼저 보여줍니다. 그다음 프로젝트 이름을 입력하면 <b>휴지통으로 이동</b>합니다. 실행 중인 세션이 있으면 알려 주고, 이름을 입력하면 멈춘 뒤 옮깁니다. GitHub 저장소는 그대로 남습니다. 휴지통에 있는 프로젝트와 같은 이름으로는 새로 만들거나 가져올 수 없습니다.</dd>
@@ -410,15 +410,15 @@ sudo chmod 660 /var/run/docker.sock</code></pre>
 <p>작은 화면에서 터미널을 쓰기 어렵다면 Claude Code의 <b>Remote Control</b>을 쓸 수 있습니다. cx의 <b>Claude 리모트</b>는 이 기능을 <b>서버 모드</b>로 켭니다. 서버 모드에서는 NAS의 Claude Code가 프로젝트 폴더에서 요청을 기다리다가, 앱에서 작업을 보내면 그 폴더에서 처리합니다. 파일 수정과 명령 실행은 NAS에서 이뤄지고 휴대폰은 대화를 보여주는 화면이 됩니다. NAS가 밖으로 연결하는 방식이라 휴대폰에 Tailscale이나 Termius를 켜거나 공유기 포트를 열 필요가 없습니다.</p>
 <ol>
   <li><b>NAS에서 한 번 켭니다.</b> PC나 휴대폰의 SSH에서 <code>cx 이름 remote</code>를 입력합니다. 이 프로젝트에서 Claude Code를 쓴 적이 없다면 <code>cx 이름 claude</code>로 먼저 열어 로그인과 폴더 신뢰 확인을 마치세요.</li>
-  <li><b>처음에는 사용에 동의합니다.</b> <code>Enable Remote Control? (y/n)</code>이 나오면 내용을 읽고 <code>y</code>를 누릅니다.</li>
-  <li><b>연결을 확인하고 나옵니다.</b> <code>Connected</code>가 보이면 SSH 창을 닫아도 됩니다. tmux 안에서 계속 실행됩니다.</li>
+  <li><b>처음에는 사용에 동의합니다.</b> 로그인이나 동의가 필요하거나 1분 안에 연결되지 않으면 cx가 리모트 화면을 엽니다. <code>Enable Remote Control? (y/n)</code>이 나오면 내용을 읽고 <code>y</code>를 누릅니다. <code>Connected</code>가 보이면 <code>Ctrl+B</code>를 눌렀다 뗀 뒤 <code>D</code>로 나옵니다.</li>
+  <li><b>켜졌다는 안내를 확인합니다.</b> 물어볼 것이 없으면 “Claude 리모트를 켰습니다”와 끄는 명령만 보여 주고 바로 셸이나 메뉴로 돌아옵니다. SSH 창을 닫아도 tmux 안에서 계속 실행됩니다. 이미 켜져 있으면 “이미 켜져 있습니다”라고만 알려 줍니다.</li>
   <li><b>휴대폰에서 작업합니다.</b> 같은 계정으로 로그인한 Claude 앱의 <b>Code</b> 탭에서 NAS 프로젝트를 골라 메시지를 보냅니다. PC 브라우저에서는 <code>claude.ai/code</code>를 엽니다.</li>
 </ol>
 <dl class="inventory">
   <dt>SSH와 고르는 기준</dt><dd>Codex를 쓰거나, 서버 상태를 보거나, 명령을 직접 입력할 때는 SSH가 맞습니다. Claude에게 말로 일을 맡길 때는 리모트가 편합니다. 리모트를 처음 켜거나 꺼진 뒤 다시 켤 때는 SSH가 필요합니다.</dd>
   <dt>켜 두는 범위</dt><dd>프로젝트마다 따로 켭니다. NAS를 재부팅하면 다시 켜야 합니다. 인터넷이 오래 끊겨 종료되면 cx가 다시 연결을 시도합니다.</dd>
   <dt>자동 모드</dt><dd>cx는 리모트의 새 작업을 자동 모드로 시작합니다. 대부분의 작업은 묻지 않고 진행하고, 위험해 보이는 작업은 막거나 다시 묻습니다. 모든 실수를 막아 주지는 않으므로 중요한 변경은 결과를 직접 확인하세요.</dd>
-  <dt>끄기</dt><dd>앱에서 답변이 끝난 것을 확인한 뒤, NAS에 새로 SSH로 접속해 <code>cx 이름 remote off</code>를 입력합니다. <code>cx remote off</code>는 켜 둔 리모트를 모두 끕니다. 같은 프로젝트의 Codex나 일반 Claude Code 세션은 그대로 둡니다. 키보드가 있다면 리모트 화면에서 <code>Ctrl+C</code>를 눌러도 됩니다. 켜져 있는 동안에는 <code>cx update</code>와 프로젝트 삭제가 진행되지 않습니다.</dd>
+  <dt>끄기</dt><dd>앱에서 답변이 끝난 것을 확인한 뒤, NAS에 새로 SSH로 접속해 <code>cx 이름 remote off</code>를 입력합니다. <code>cx remote off</code>는 켜 둔 리모트를 모두 끕니다. 같은 프로젝트의 Codex나 일반 Claude Code 세션은 그대로 둡니다. 키보드가 있다면 <code>cx 이름 remote view</code>로 화면을 열어 <code>Ctrl+C</code>를 눌러도 됩니다. 켜져 있는 동안에는 <code>cx update</code>가 진행되지 않습니다.</dd>
   <dt>계정 보호</dt><dd>내 Claude 계정에 로그인한 기기라면 이 프로젝트에서 작업을 시킬 수 있습니다. 대화와 작업 내역은 Claude 서비스에 저장됩니다. 계정의 로그인 수단을 잘 보호하고, 운영 서버나 배포 권한이 연결된 프로젝트는 필요할 때만 켜세요.</dd>
 </dl>
 <h2>리모트 세션의 작업과 릴리스 규칙</h2>
