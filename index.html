@@ -118,8 +118,8 @@ dd code,td code,pre code{overflow-wrap:anywhere}.commands{background:#e5eddd;bor
 
 공통 AGENTS.md 규칙
 - 한국어로 설명하고 시작 시각과 Git 상태·브랜치·HEAD를 먼저 확인해. 기존 변경을 보존하고 끝나기 전에 변경분, 테스트 결과, 확인하지 못한 항목을 기록해.
-- 릴리스할 변경이 있고 작업 시작부터 변경과 검증 완료까지 실제로 10분 이상이면, 마무리할 때 자동으로 루트 README.md에 주요 작업 내역을 갱신하고 검토한 변경을 커밋·푸시해. 화면 변경에는 실제 화면 이미지를 README에 반영해. 10분에 작업을 끊지 말고, 변경 없는 질문·리뷰에는 적용하지 마. 명시적인 릴리스 요청이나 보류가 우선이야. 다른 사람의 변경이나 비밀값을 포함하지 말고, 저장소 공개 범위를 바꾸지 마.
-- Claude 리모트 세션에는 위 10분 기준 대신 별도 공통 규칙을 적용해 줘. 규칙은 개발 홈의 파일 하나에 두고, cx가 리모트를 켤 때 세션 시작 hook으로 읽게 해. 요청마다 커밋·푸시하고 확실히 괜찮은 변경만 main에 병합해. 새 수정 요청이 올 때마다 1시간 타이머를 다시 걸고, 시간이 지났을 때 새 요청과 진행 중인 작업이 없으며 main이 마지막 릴리스 태그의 커밋과 다를 때만 빌드·릴리스해. 같으면 빌드 없이 끝내. GitHub Release가 없는 프로젝트에는 적용하지 마.
+- 자동 릴리스는 Codex와 Claude Code에 같은 1시간 기준을 적용해. 요청마다 검토한 변경을 커밋·푸시하고 확실히 괜찮은 변경만 main에 병합해. 새 수정 요청이 올 때마다 1시간을 다시 재고, 시간이 지났을 때 새 요청과 진행 중인 작업이 없으며 main이 마지막 릴리스 태그의 커밋과 다를 때만 빌드·릴리스해. 같으면 빌드 없이 끝내. 릴리스할 때는 루트 README.md에 주요 작업 내역을 갱신하고, 화면 변경에는 실제 화면 이미지를 반영해. 명시적인 릴리스 요청이나 보류가 우선이야. 다른 사람의 변경이나 비밀값을 포함하지 말고, 저장소 공개 범위를 바꾸지 마. GitHub Release가 없는 프로젝트에는 적용하지 마.
+- 1시간을 재는 방법은 도구마다 달라. Claude Code는 백그라운드 타이머를 쓰고, 리모트에서는 개발 홈의 공통 규칙 파일을 세션 시작 hook으로 읽게 해. Codex는 결과를 먼저 보고한 뒤 내장 대기 도구(clock.sleep)로 기다리게 하고, 그 도구가 없으면 자동으로 릴리스하지 말고 남은 변경을 알려 줘.
 - Unity Android 프로젝트라면 위의 공통 작업에 더해 실제 게임 씬, 패키지 ID, 버전 코드와 해당 게임의 배포 서명을 확인한 설치용 APK를 빌드해. 빌드한 정확한 커밋에 태그를 붙이고 GitHub Release에 APK와 변경 내역을 올려. APK는 커밋하지 말고 README에 다운로드 링크를 적어. 게시한 APK를 다시 내려받아 SHA-256을 대조하고, 내가 휴대폰에서 확인할 항목을 정리해. 빌드나 서명에 문제가 있으면 테스트 APK로 대체하지 말고 차단된 이유를 알려줘.
 
 마무리
@@ -169,7 +169,7 @@ dd code,td code,pre code{overflow-wrap:anywhere}.commands{background:#e5eddd;bor
       <dt>cx와 실행 도구</dt><dd><code>cx</code>는 개발 컨테이너가 아니라 <b>NAS의 SSH 셸</b>에서 실행하는 Python 프로그램입니다. 프로젝트 목록에서 고르면 tmux 세션을 만들고 그 안에서 개발 컨테이너를 엽니다. 그래서 컨테이너 안에서 일하는 Codex나 Claude Code에게는 <code>cx</code> 명령이 보이지 않습니다. 컨테이너 안에는 <code>cx-unity</code>, <code>cx-gemini</code> 같은 보조 스크립트만 있습니다. 메뉴와 명령은 이 장 아래의 <b>cx 메뉴와 명령</b>에 정리했습니다. 실행 중인 프로젝트는 <code>cx list</code>와 NAS에 SSH로 접속할 때 나오는 상태 화면에서 확인합니다. <code>codex-status</code>, <code>codex-backup</code>, <code>codex-update</code>는 상태 확인, 백업, 업데이트 후보 검증용 도구입니다.</dd>
       <dt>Codex와 Claude Code</dt><dd>cx에서 프로젝트를 열 때 Codex와 Claude Code 중 하나를 고릅니다. 이 가이드의 작업 폴더에서 Claude Code가 컨테이너의 시작 프로그램으로 실행되고, 시작할 때 프로젝트 루트의 <code>AGENTS.md</code>를 읽고 따르라는 지시를 함께 받는 것을 확인했습니다. Codex는 이미지의 <code>/usr/local/bin</code>에, Claude Code는 개발 홈의 <code>~/.local/bin</code>에 있습니다. 설정과 로그인 상태는 각각 <code>~/.codex</code>와 <code>~/.claude</code>에 따로 보관합니다. <a href="#codex">두 도구를 함께 쓰는 방법 보기</a></dd>
       <dt>승인 요청을 줄인 구성</dt><dd>Codex 사용자 설정에 <code>workspace-write</code>, <code>on-request</code>, <code>auto_review</code>가 있고, 별도 실행 규칙에 허용된 명령 패턴이 저장돼 있었습니다. 개발용 홈과 프로젝트 경로를 유지하고, 자주 쓰는 도구도 같은 작업 환경에 미리 둔 구조입니다. 저장된 규칙 전체를 복사할 필요는 없습니다. 연습 프로젝트에서 반복되는 동작을 확인한 뒤 필요한 범위만 설정합니다.</dd>
-      <dt>계정, GitHub와 작업 규칙</dt><dd>ChatGPT Pro 100을 사용합니다. 이 가이드는 Git 로컬 커밋과 GitHub 원격 저장소를 거쳐 Pages에 게시되며 GitHub 연결과 <code>gh</code> 인증을 확인했습니다. 공통 지침에는 한국어로 작업, 시작 전 Git 상태 확인, 기존 변경 보존, 변경 확인과 테스트, 인수인계 기록, 비밀값 제외가 포함됩니다. <a href="#codex">공통 릴리스 규칙</a>에 따라 10분 이상 걸린 작업을 마치면 README를 갱신하고 커밋·푸시합니다. Claude 리모트는 <a href="#mobile">1시간 동안 새 요청이 없을 때 모아서 릴리스하는 규칙</a>을 씁니다.</dd>
+      <dt>계정, GitHub와 작업 규칙</dt><dd>ChatGPT Pro 100을 사용합니다. 이 가이드는 Git 로컬 커밋과 GitHub 원격 저장소를 거쳐 Pages에 게시되며 GitHub 연결과 <code>gh</code> 인증을 확인했습니다. 공통 지침에는 한국어로 작업, 시작 전 Git 상태 확인, 기존 변경 보존, 변경 확인과 테스트, 인수인계 기록, 비밀값 제외가 포함됩니다. <a href="#codex">공통 릴리스 규칙</a>에 따라 요청마다 커밋·푸시하고, 1시간 동안 새 요청이 없을 때 바뀐 것을 모아 릴리스합니다.</dd>
       <dt>Unity와 선택 도구</dt><dd>NAS 개발 홈에 Unity Linux Editor 2022.3.62f3과 Android 빌드 도구를 설치한 기록과 에디터 파일이 있습니다. APK 빌드 보조 스크립트와 별도 Python·Blender 도구도 확인했습니다. 사용자는 주로 GitHub Release에 첨부된 APK를 휴대폰에 설치해 게임을 확인합니다. <a href="#unity">Unity 장</a>은 공통 릴리스에 APK를 추가하는 절차를 다룹니다. 새 장비에서는 Unity 라이선스와 Android 빌드 및 서명을 준비해야 합니다.</dd>
       <dt>모바일과 웹</dt><dd>휴대폰에서 Tailscale을 연결하고 Termius로 NAS에 SSH 접속합니다. 주식 종목을 살펴보는 <a href="https://genius.trout-goldeye.ts.net/" target="_blank" rel="noopener noreferrer">GeniusTrading</a>은 관련 Docker에서 Telegram을 사용하며, Synology의 Tailscale 패키지에 설정한 Funnel을 통해 NAS의 Next.js 프런트엔드로 연결됩니다. 프런트는 내부 Python·FastAPI 백엔드에 API 요청을 전달합니다. 배포 기록과 설정을 대조하고, Tailscale에 로그인하지 않은 환경에서 공개 화면과 API 상태 응답이 열리는 것도 확인했습니다. <a href="#web">웹 장</a>에서 GitHub Pages와 비교합니다.</dd>
     </dl>
@@ -274,9 +274,9 @@ sudo chmod 660 /var/run/docker.sock</code></pre>
 <h2>왜 cx n으로 시작하나요?</h2><p><a href="#map">새 프로젝트 메뉴</a>에서 결과물을 고르면, 실행기가 그 선택에 맞는 폴더와 기본 파일을 준비하고 AI 도구가 그 위치에서 작업하도록 연결할 수 있습니다. Git·README·<code>AGENTS.md</code>처럼 공통으로 필요한 파일과 규칙이 매번 같은 위치에 생기면, 다음 날 다시 열었을 때도 실행 순서가 익숙합니다. <a href="#setup">실제 cx 환경</a>에는 기존 도구와 권한 구성을 정리했습니다.</p>
 <h2>모든 cx 프로젝트에 적용하는 릴리스 규칙</h2>
 <p><code>AGENTS.md</code>는 AI 도구가 프로젝트에서 따르는 작업 안내입니다. Codex가 읽고, Claude Code도 2.1.277부터는 <code>CLAUDE.md</code>가 없을 때 <code>AGENTS.md</code>를 직접 읽습니다. <code>CLAUDE.md</code>가 이미 있다면 그 안에 <code>@AGENTS.md</code> 한 줄을 넣어 같은 규칙을 불러오세요. 두 파일에 규칙을 따로 적으면 내용이 어긋나기 쉽습니다.</p>
-<p>이 환경에는 한국어로 설명하기, 기존 변경을 보존하기, 검증과 남은 일을 기록하기, <b>완료 시점에 10분이 지났으면 릴리스하기</b>를 공통으로 둡니다. cx를 설치할 때 한 번 넣어 두면 프로젝트마다 다시 말할 필요가 없습니다. <code>~/.codex/AGENTS.md</code>에 둔 사용자 공통 규칙은 Codex용입니다. Claude Code에도 적용할 규칙은 프로젝트의 <code>AGENTS.md</code>나 <code>~/.claude/CLAUDE.md</code>에 있어야 합니다.</p>
-<p><b>10분은 실제 작업 시작부터 수정과 검증을 끝낼 때까지</b> 잽니다. 배포할 변경이 있으면 마무리할 때 루트 README에 주요 작업 내역을 갱신하고, 검토한 변경을 Git으로 커밋한 다음 GitHub에 푸시합니다. 화면이 바뀌었다면 실제 이미지도 갱신합니다. 변경 없는 질문·리뷰는 제외하고, 명시적인 릴리스 요청이나 보류가 우선합니다. 10분이 되는 순간 작업을 중단하지 않습니다.</p>
-<p><b>Claude 리모트는 기준이 다릅니다.</b> 휴대폰에서 수정 요청을 이어 보낼 때마다 릴리스하면 빌드를 기다리느라 다음 작업이 늦어집니다. 그래서 리모트 세션은 10분 기준 대신, 1시간 동안 새 요청이 없을 때 한 번에 모아 릴리스합니다. <a href="#mobile">리모트 세션의 릴리스 규칙 보기</a></p>
+<p>이 환경에는 한국어로 설명하기, 기존 변경을 보존하기, 검증과 남은 일을 기록하기, <b>1시간 동안 새 요청이 없으면 모아서 릴리스하기</b>를 공통으로 둡니다. cx를 설치할 때 한 번 넣어 두면 프로젝트마다 다시 말할 필요가 없습니다. <code>~/.codex/AGENTS.md</code>에 둔 사용자 공통 규칙은 Codex용입니다. Claude Code에도 적용할 규칙은 프로젝트의 <code>AGENTS.md</code>나 <code>~/.claude/CLAUDE.md</code>에 있어야 합니다.</p>
+<p><b>수정은 요청마다 바로 저장하고, 릴리스는 모아서 한 번만 합니다.</b> 요청을 마칠 때마다 커밋하고 GitHub에 푸시합니다. 마지막 수정 요청 뒤 1시간 동안 새 요청이 없고 <code>main</code>이 마지막 릴리스와 다를 때만 README를 갱신하고 빌드해 릴리스합니다. 요청마다 설치 파일을 만들면 빌드를 기다리느라 다음 작업이 늦어지기 때문입니다. 변경 없는 질문·리뷰는 제외하고, 명시적인 릴리스 요청이나 보류가 우선합니다.</p>
+<p><b>Codex와 Claude Code의 기준은 같고, 기다리는 방법만 다릅니다.</b> Claude Code는 백그라운드 타이머로 1시간을 잽니다. Codex는 결과를 먼저 보고한 뒤 대기 상태로 남아 있다가, 새 요청을 입력하면 바로 깨어나 처리합니다. 터미널 화면을 분리해도 계속 기다리지만, Codex를 끝내거나 대기를 중단하면 자동 릴리스도 취소됩니다. 이때는 “게시해”라고 요청하세요. <a href="#mobile">자세한 릴리스 규칙 보기</a></p>
 <p><b>Unity Android</b>라면 이 공통 절차를 수행한 뒤 같은 커밋을 기준으로 태그를 붙이고, 서명된 설치용 APK를 GitHub Release에 첨부합니다. <a href="#unity">Unity용 추가 절차 보기</a></p>
 <p class="sources"><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><a href="https://code.claude.com/docs/en/setup">Claude Code 설치와 계정</a><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex의 AGENTS.md 안내</a><a href="https://code.claude.com/docs/en/memory#agents-md">Claude Code의 AGENTS.md 안내</a><a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">ChatGPT Pro 요금제</a></p>
 
@@ -434,7 +434,7 @@ sudo chmod 660 /var/run/docker.sock</code></pre>
   <dt>바로 받거나 미루고 싶을 때</dt><dd>“지금 바로 릴리스해 줘”나 “게시해”, 또는 “릴리스는 보류해 줘”라고 말하면 그 말을 먼저 따릅니다.</dd>
   <dt>타이머가 사라지는 경우</dt><dd>1시간이 되기 전에 리모트를 끄거나 NAS를 재시작하면 타이머도 사라집니다. 푸시한 변경은 GitHub에 남아 있으니, 다시 켠 뒤 릴리스를 요청하세요.</dd>
   <dt>규칙이 적용되는 때</dt><dd>cx가 리모트를 켤 때 공통 규칙 파일을 세션에 연결하고, 새 세션은 시작할 때 이 파일을 읽습니다. 규칙을 처음 추가했다면 이미 켜져 있던 리모트는 작업이 끝난 뒤 껐다가 다시 켜세요. 그 뒤에는 파일 내용만 고쳐도 다음 새 세션부터 반영됩니다.</dd>
-  <dt>터미널에서 쓸 때</dt><dd>SSH에서 여는 Codex에는 <a href="#codex">10분 기준의 공통 규칙</a>이 그대로 적용됩니다.</dd>
+  <dt>터미널에서 쓸 때</dt><dd>SSH에서 여는 Codex와 Claude Code도 같은 1시간 기준을 따릅니다. <a href="#codex">Codex가 기다리는 방법 보기</a></dd>
 </dl>
 <h2>Claude Duet에서 말로 맡기기</h2>
 <p class="route"><span>휴대폰 · Claude Duet</span> → <span>켜 둔 리모트의 세션</span> → <span>NAS 프로젝트</span></p>
@@ -558,7 +558,7 @@ sudo chmod 660 /var/run/docker.sock</code></pre>
     <p>3D 모델링처럼 큰 화면과 그래픽 성능이 도움이 되는 작업에는 PC를 추가로 활용할 수 있습니다. <b>Wake-on-LAN(WoL)</b>은 네트워크에서 PC를 깨우는 기능이고, <b>원격 데스크톱</b>은 깨어난 PC의 화면을 보면서 조작하는 기능입니다. 사용자는 필요할 때만 이 조합을 쓸 수 있도록 염두에 두고 있으며, 현재는 운영에 사용하지 않습니다. Unity의 일반적인 확인은 위의 모바일 APK 흐름으로 진행합니다.</p>
     <h2>공통 릴리스에 Unity APK 추가하기</h2>
     <p>“릴리스해” 대신 <b>“게시해”</b>라고 해도 같습니다. PC 전용 게임이면 APK는 만들지 않습니다. <a href="#web">프로젝트 종류별 게시 순서 보기</a></p>
-    <p>10분 기준과 명시적인 릴리스 요청·보류는 <a href="#codex">모든 cx 프로젝트의 공통 규칙</a>을, Claude 리모트에서는 <a href="#mobile">1시간 기준의 리모트 규칙</a>을 따릅니다. Unity Android에서는 README 갱신·커밋·푸시에 아래 APK 배포 절차를 더합니다.</p>
+    <p>자동 릴리스 시점과 명시적인 요청·보류는 <a href="#codex">모든 cx 프로젝트의 1시간 규칙</a>을 따릅니다. Unity Android에서는 README 갱신·커밋·푸시에 아래 APK 배포 절차를 더합니다.</p>
     <ol>
       <li><b>빌드와 검증.</b> 프로젝트 지정 Unity 버전, Android 빌드 모듈과 라이선스, 실제 게임 씬, 패키지 ID·버전 코드, 해당 게임의 배포 서명을 확인하고 설치용 APK를 빌드합니다. 테스트 APK나 다른 게임의 서명 키로 대체하지 않습니다.</li>
       <li><b>README 갱신.</b> 루트 README에 사용자가 알아볼 주요 변경, 설치 방법, 해당 릴리스 다운로드 링크를 적습니다. 화면이 바뀌었다면 실제 화면으로 이미지와 오래된 설명을 갱신합니다. 이미지는 프로젝트 자료이며 APK와는 별도로 Git에서 관리합니다.</li>
