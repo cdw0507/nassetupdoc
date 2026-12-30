@@ -212,9 +212,9 @@ dd code,td code,pre code{overflow-wrap:anywhere}.commands{background:#e5eddd;bor
       <dt>추가된 명령</dt><dd><code>cx login</code>은 계정 연결, <code>cx doctor</code>는 환경 점검, <code>cx guide</code>는 안내, <code>cx sessions</code>는 실행 중인 세션, <code>cx 이름 shell</code>은 AI 없이 셸만 열기입니다. 나머지는 위의 <b>cx 메뉴와 명령</b>과 같습니다. 폴더가 없어진 프로젝트는 목록에서 자동으로 빠집니다.</dd>
     </dl>
     <h2>새 사람 추가하기</h2>
-    <p><b>1. 관리자가 준비합니다.</b> DSM에서 계정을 만들고 사용자 홈 서비스를 켭니다. 그 계정이 SSH로 접속하고 Docker를 쓸 수 있어야 합니다. 아래의 <code>계정</code>은 실제 DSM 계정 이름으로 바꿉니다.</p>
+    <p><b>1. 관리자가 준비합니다.</b> DSM에서 계정을 만들고 사용자 홈 서비스를 켭니다. 그 계정이 SSH로 접속하고 Docker를 쓸 수 있어야 합니다. DSM은 보통 관리자 그룹(administrators) 계정만 SSH 접속을 허용합니다. 아래의 <code>계정</code>은 실제 DSM 계정 이름으로 바꿉니다.</p>
     <pre class="commands"><code>sudo -u 계정 -H bash /volume1/docker/cx-portable/nas-login-screen.sh
-sudo -u 계정 -H cx doctor</code></pre>
+sudo -u 계정 -H /usr/local/bin/cx doctor</code></pre>
     <p><b>2. 추가된 사람이 직접 로그인합니다.</b> 자기 계정으로 SSH에 접속해 필요한 것만 연결합니다. 다른 사람의 비밀번호나 토큰은 받지 않습니다.</p>
     <pre class="commands"><code>cx login claude
 cx login codex
